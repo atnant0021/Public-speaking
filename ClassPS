@@ -1,0 +1,1765 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Seni & Teknik Berpidato | Modul Interaktif Public Speaking</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Merriweather (untuk naskah pidato yang elegan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Merriweather:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Merriweather', 'serif'],
+                    },
+                    colors: {
+                        navy: {
+                            800: '#1E293B',
+                            900: '#0F172A',
+                            950: '#020617',
+                        },
+                        amber: {
+                            500: '#F59E0B',
+                            600: '#D97706',
+                            700: '#B45309',
+                        },
+                        canvas: '#F8FAFC'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Kustomisasi Scrollbar & Transisi Halus */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #F1F5F9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #CBD5E1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94A3B8;
+        }
+        .tab-content {
+            animation: fadeIn 0.3s ease-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Highlight Anotasi Naskah Pidato */
+        .hl-hook {
+            background-color: #FEF3C7;
+            border-bottom: 2px solid #D97706;
+            color: #78350F;
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hl-hook:hover { background-color: #FDE68A; }
+
+        .hl-rhetoric {
+            background-color: #DBEAFE;
+            border-bottom: 2px solid #2563EB;
+            color: #1E3A8A;
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hl-rhetoric:hover { background-color: #BFDBFE; }
+
+        .hl-vocal {
+            background-color: #D1FAE5;
+            border-bottom: 2px solid #059669;
+            color: #064E3B;
+            padding: 2px 4px;
+            border-radius: 4px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hl-vocal:hover { background-color: #A7F3D0; }
+
+        .hl-clincher {
+            background-color: #FCE7F3;
+            border-bottom: 2px solid #DB2777;
+            color: #831843;
+            padding: 2px 4px;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .hl-clincher:hover { background-color: #FBCFE8; }
+
+        /* Status Highlight Nonaktif */
+        .no-hl-hook .hl-hook,
+        .no-hl-rhetoric .hl-rhetoric,
+        .no-hl-vocal .hl-vocal,
+        .no-hl-clincher .hl-clincher {
+            background-color: transparent !important;
+            border-bottom: none !important;
+            color: inherit !important;
+            padding: 0 !important;
+            font-weight: inherit !important;
+        }
+        .no-hl-vocal .vocal-tag {
+            display: none;
+        }
+
+        /* Teleprompter Focus Guide */
+        .teleprompter-container {
+            scroll-behavior: auto;
+        }
+    </style>
+</head>
+<body class="bg-canvas text-slate-900 font-sans antialiased selection:bg-amber-600 selection:text-white min-h-screen flex flex-col">
+
+    <!-- HEADER & NAVIGASI UTAMA -->
+    <header class="bg-navy-900 text-white shadow-lg sticky top-0 z-40 border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row md:items-center md:justify-between py-4 gap-4">
+                <!-- Brand / Judul Mata Kuliah -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-amber-600 flex items-center justify-center shadow-md shrink-0">
+                        <!-- Inline SVG Mikrofon Panggung -->
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+                            <line x1="12" y1="19" x2="12" y2="23"></line>
+                            <line x1="8" y1="23" x2="16" y2="23"></line>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-amber-600/20 text-amber-400 border border-amber-500/30">Modul Public Speaking</span>
+                            <span class="hidden sm:inline-block text-xs text-slate-400">• Mode Proyektor & Mandiri</span>
+                        </div>
+                        <h1 class="text-lg sm:text-xl font-extrabold tracking-tight text-white mt-0.5">Seni & Teknik Berpidato <span class="text-amber-500 font-semibold">(Formal & Kasual)</span></h1>
+                    </div>
+                </div>
+
+                <!-- Tombol Mode Proyektor (Perbesar Skala Teks) -->
+                <div class="flex items-center gap-2 self-start md:self-auto">
+                    <button id="btn-projector-mode" onclick="toggleProjectorMode()" class="flex items-center gap-2 px-3 py-2 rounded-lg text-xs sm:text-sm font-semibold bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+                        <svg class="w-4 h-4 text-amber-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+                            <line x1="8" y1="21" x2="16" y2="21"></line>
+                            <line x1="12" y1="17" x2="12" y2="21"></line>
+                        </svg>
+                        <span id="projector-label">Teks Proyektor: Normal</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 TAB NAVIGASI UTAMA -->
+            <nav class="flex overflow-x-auto no-scrollbar gap-1 sm:gap-2 pb-0 -mx-4 px-4 sm:mx-0 sm:px-0 border-t border-slate-800/80 pt-2" aria-label="Navigasi Modul">
+                <button onclick="switchTab('tab-jenis')" id="nav-tab-jenis" class="nav-tab active-tab flex items-center gap-2 px-4 py-3 text-sm font-bold border-b-4 border-amber-500 text-amber-400 whitespace-nowrap transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h7"></path></svg>
+                    1. Jenis Pidato
+                </button>
+                <button onclick="switchTab('tab-teknik')" id="nav-tab-teknik" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg>
+                    2. Seni & Teknik
+                </button>
+                <button onclick="switchTab('tab-retorika')" id="nav-tab-retorika" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path></svg>
+                    3. Gaya Bahasa & Retorika
+                </button>
+                <button onclick="switchTab('tab-contoh')" id="nav-tab-contoh" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                    4. Bedah Contoh Pidato
+                </button>
+                <button onclick="switchTab('tab-latihan')" id="nav-tab-latihan" class="nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    5. Studio Latihan
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- KONTEN UTAMA -->
+    <main id="main-content" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- ===================================================================== -->
+        <!-- TAB 1: JENIS PIDATO -->
+        <!-- ===================================================================== -->
+        <section id="tab-jenis" class="tab-content space-y-8">
+            <!-- Header Seksi -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Fondasi Teori & Klasifikasi</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Klasifikasi & Jenis-Jenis Pidato</h2>
+                    <p class="text-slate-600 mt-2 max-w-3xl leading-relaxed">Seorang orator ulung tidak hanya menguasai apa yang diucapkan, tetapi juga memilih <strong>tujuan komunikasi</strong> dan <strong>metode penyampaian</strong> yang paling tepat sesuai situasi audiens.</p>
+                </div>
+                <!-- Filter Kategori -->
+                <div class="inline-flex p-1.5 bg-slate-100 rounded-xl border border-slate-200 self-start shrink-0">
+                    <button onclick="filterJenis('tujuan')" id="btn-filter-tujuan" class="px-4 py-2.5 rounded-lg text-sm font-bold bg-navy-900 text-white shadow transition">
+                        Berdasarkan Tujuan (4)
+                    </button>
+                    <button onclick="filterJenis('metode')" id="btn-filter-metode" class="px-4 py-2.5 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition">
+                        Berdasarkan Metode (4)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Kartu Jenis Pidato + Panel Detail -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Daftar Pilihan (Kiri) -->
+                <div id="jenis-cards-list" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+
+                <!-- Kartu Detail Interaktif (Kanan) -->
+                <div id="jenis-detail-panel" class="lg:col-span-7 bg-white rounded-2xl p-6 sm:p-8 shadow-md border-2 border-navy-900/10 sticky top-28">
+                    <!-- Diisi oleh JavaScript -->
+                </div>
+            </div>
+
+            <!-- Mini Kuis Interaktif: Tebak Metode & Jenis yang Tepat -->
+            <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <span class="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-400">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"></path></svg>
+                            Uji Pemahaman Kelas
+                        </span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mt-2">Mini Kuis: Tebak Metode & Jenis yang Tepat</h3>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span id="quiz-progress" class="text-sm font-semibold text-slate-300 bg-slate-800 px-3.5 py-1.5 rounded-lg border border-slate-700">Kasus 1 dari 4</span>
+                        <span id="quiz-score-badge" class="text-sm font-bold text-amber-400 bg-amber-500/10 px-3.5 py-1.5 rounded-lg border border-amber-500/30">Skor: 0</span>
+                    </div>
+                </div>
+
+                <div id="quiz-container" class="mt-6">
+                    <!-- Konten Kuis Dirender via JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 2: SENI & TEKNIK (FORMAL VS KASUAL) -->
+        <!-- ===================================================================== -->
+        <section id="tab-teknik" class="tab-content hidden space-y-8">
+            <!-- Header & Kontrol Mode Perbandingan -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Komparasi Gaya Panggung</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Seni & Teknik: Pidato Formal vs. Kasual</h2>
+                    <p class="text-slate-600 mt-2 max-w-2xl">Memahami bagaimana menyesuaikan vokal, gestur, diksi, dan interaksi antara forum kenegaraan/akademik dengan panggung inspiratif modern.</p>
+                </div>
+                <div class="inline-flex flex-wrap p-1.5 bg-slate-100 rounded-xl border border-slate-200 gap-1 self-start">
+                    <button onclick="setCompareMode('side-by-side')" id="btn-mode-both" class="px-3.5 py-2 rounded-lg text-sm font-bold bg-navy-900 text-white shadow transition">
+                        Berdampingan
+                    </button>
+                    <button onclick="setCompareMode('formal')" id="btn-mode-formal" class="px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition">
+                        Fokus Formal
+                    </button>
+                    <button onclick="setCompareMode('kasual')" id="btn-mode-kasual" class="px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition">
+                        Fokus Kasual
+                    </button>
+                </div>
+            </div>
+
+            <!-- 5 Aspek Perbandingan Interaktif -->
+            <div id="comparison-grid" class="space-y-4">
+                <!-- Diisi oleh JavaScript -->
+            </div>
+
+            <!-- Anatomi Struktur 3 Babak Interaktif -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Arsitektur Naskah & Penyampaian</span>
+                    <h3 class="text-2xl font-extrabold text-navy-900 mt-1">Anatomi Struktur Pidato 3 Babak</h3>
+                    <p class="text-slate-600 text-sm sm:text-base mt-1">Klik masing-masing babak di bawah untuk membedah rumus kalimat pembuka, pengembangan isi (PREP), hingga penutup yang membekas.</p>
+                </div>
+
+                <!-- Diagram 3 Babak -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+                    <button onclick="selectAct('pembukaan')" id="act-btn-pembukaan" class="act-card text-left p-5 rounded-xl border-2 border-amber-600 bg-amber-50/60 shadow-sm transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-amber-600 text-white">Babak 1 • 15% Waktu</span>
+                            <span class="text-amber-700 font-bold text-sm">0:00 - 1:30</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-navy-900">Pembukaan (Hook & Jembatan)</h4>
+                        <p class="text-sm text-slate-600 mt-1">Merebut atensi dalam 15 detik pertama, membangun kredibilitas, dan masuk ke topik inti.</p>
+                    </button>
+
+                    <button onclick="selectAct('isi')" id="act-btn-isi" class="act-card text-left p-5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-navy-900 text-white">Babak 2 • 70% Waktu</span>
+                            <span class="text-slate-500 font-bold text-sm">Inti Gagasan</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-navy-900">Isi (Rule of Three + PREP)</h4>
+                        <p class="text-sm text-slate-600 mt-1">Menguraikan maksimal 3 pilar argumen utama dengan bukti data, cerita, dan logika.</p>
+                    </button>
+
+                    <button onclick="selectAct('penutup')" id="act-btn-penutup" class="act-card text-left p-5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-navy-900 text-white">Babak 3 • 15% Waktu</span>
+                            <span class="text-slate-500 font-bold text-sm">Klimaks Akhir</span>
+                        </div>
+                        <h4 class="text-lg font-extrabold text-navy-900">Penutup (Ringkasan & Clincher)</h4>
+                        <p class="text-sm text-slate-600 mt-1">Mengikat kembali benang merah dan meninggalkan kalimat pamungkas / ajakan bertindak.</p>
+                    </button>
+                </div>
+
+                <!-- Panel Detail Rumus Kalimat per Babak -->
+                <div id="act-detail-box" class="bg-slate-50 rounded-xl p-6 border border-slate-200">
+                    <!-- Dirender oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 3: GAYA BAHASA & RETORIKA -->
+        <!-- ===================================================================== -->
+        <section id="tab-retorika" class="tab-content hidden space-y-8">
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Estetika Diksi & Daya Persuasi</span>
+                <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">6 Perangkat Retorika Utama dalam Pidato</h2>
+                <p class="text-slate-600 mt-2 max-w-3xl">Gaya bahasa bukan sekadar hiasan sastra, melainkan alat kognitif agar pesan mudah diingat, menyentuh emosi, dan menggerakkan pendengar.</p>
+
+                <!-- Grid 6 Kartu Majas -->
+                <div id="rhetoric-cards-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mt-6">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+
+            <!-- Fitur Interaktif: Ubah Kalimat Biasa Jadi Retoris -->
+            <div class="bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-800 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Laboratorium Kalimat</span>
+                        <h3 class="text-xl sm:text-2xl font-extrabold mt-1">Ubah Kalimat Biasa Jadi Retoris</h3>
+                        <p class="text-slate-300 text-sm mt-1">Klik tombol sakelar pada setiap contoh untuk membandingkan kalimat informatif datar dengan kalimat retoris berdaya pikat tinggi.</p>
+                    </div>
+                    <button onclick="toggleAllRhetoricTransforms()" class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shadow transition self-start sm:self-auto shrink-0">
+                        Ubah Semua Kalimat
+                    </button>
+                </div>
+
+                <div id="rhetoric-transformer-list" class="space-y-4 mt-6">
+                    <!-- Diisi oleh JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 4: BEDAH CONTOH PIDATO (X-RAY NASKAH) -->
+        <!-- ===================================================================== -->
+        <section id="tab-contoh" class="tab-content hidden space-y-6">
+            <!-- Bar Kontrol Pemilihan Naskah & Filter Sorotan -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Analisis Struktur & Teknik</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Bedah Contoh Pidato (X-Ray Naskah)</h2>
+                    </div>
+                    <!-- Tombol Kirim ke Teleprompter -->
+                    <button onclick="sendScriptToTeleprompter()" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-slate-800 text-white text-sm font-bold shadow transition self-start lg:self-auto">
+                        <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path><path stroke-linecap="round" stroke-linejoin="round" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        Latih Naskah Ini di Teleprompter
+                    </button>
+                </div>
+
+                <!-- Pilihan 3 Naskah -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <button onclick="selectSpeech(0)" id="speech-btn-0" class="speech-selector text-left p-4 rounded-xl border-2 border-amber-600 bg-amber-50/60 transition">
+                        <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-navy-900 text-white">Formal Persuasif</span>
+                        <h3 class="font-bold text-navy-900 text-sm sm:text-base mt-2">Membangun Etika dan Nalar Kritis di Era Kecerdasan Buatan</h3>
+                    </button>
+                    <button onclick="selectSpeech(1)" id="speech-btn-1" class="speech-selector text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                        <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-amber-600 text-white">Kasual Inspiratif (Gaya TED)</span>
+                        <h3 class="font-bold text-navy-900 text-sm sm:text-base mt-2">Mengapa Kita Perlu Berdamai dengan Kegagalan Pertama</h3>
+                    </button>
+                    <button onclick="selectSpeech(2)" id="speech-btn-2" class="speech-selector text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition">
+                        <span class="text-xs font-bold uppercase px-2 py-0.5 rounded bg-slate-700 text-white">Sambutan Semi-Formal</span>
+                        <h3 class="font-bold text-navy-900 text-sm sm:text-base mt-2">Pembukaan Kegiatan Pengabdian & Kolaborasi Pemuda</h3>
+                    </button>
+                </div>
+
+                <!-- Toggle Filter Sorotan (Annotation Toggles) -->
+                <div class="pt-3 border-t border-slate-200 flex flex-wrap items-center gap-2 sm:gap-3">
+                    <span class="text-xs font-bold uppercase tracking-wider text-slate-500 mr-1">Filter Sorotan X-Ray:</span>
+                    
+                    <button onclick="toggleHighlight('hook')" id="toggle-hl-hook" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-amber-100 text-amber-900 border border-amber-400 transition">
+                        <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                        [Hook Pembuka]
+                    </button>
+
+                    <button onclick="toggleHighlight('rhetoric')" id="toggle-hl-rhetoric" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-blue-100 text-blue-900 border border-blue-400 transition">
+                        <span class="w-3 h-3 rounded-full bg-blue-600"></span>
+                        [Gaya Bahasa / Retorika]
+                    </button>
+
+                    <button onclick="toggleHighlight('vocal')" id="toggle-hl-vocal" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-emerald-100 text-emerald-900 border border-emerald-400 transition">
+                        <span class="w-3 h-3 rounded-full bg-emerald-600"></span>
+                        [Tanda Jeda & Intonasi]
+                    </button>
+
+                    <button onclick="toggleHighlight('clincher')" id="toggle-hl-clincher" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-pink-100 text-pink-900 border border-pink-400 transition">
+                        <span class="w-3 h-3 rounded-full bg-pink-600"></span>
+                        [Clincher Penutup]
+                    </button>
+                </div>
+            </div>
+
+            <!-- Area Naskah & Panel Catatan Analisis -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                <!-- Naskah Pidato (Kiri) -->
+                <div id="speech-script-container" class="lg:col-span-8 bg-white rounded-2xl p-6 sm:p-10 shadow-sm border border-slate-200 font-serif text-slate-800 leading-relaxed text-base sm:text-lg space-y-5">
+                    <!-- Dirender oleh JS -->
+                </div>
+
+                <!-- Panel Catatan Bedah (Kanan) -->
+                <div class="lg:col-span-4 bg-navy-900 text-white rounded-2xl p-6 shadow-lg border border-slate-800 sticky top-28 space-y-4">
+                    <div class="flex items-center gap-2 border-b border-slate-800 pb-3">
+                        <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        <h3 class="font-extrabold text-base sm:text-lg">Catatan Analisis Orator</h3>
+                    </div>
+                    <p class="text-xs text-slate-400">Klik kalimat yang berwarna di dalam naskah untuk melihat bedah tekniknya secara spesifik, atau pelajari ringkasan elemen naskah di bawah ini:</p>
+                    
+                    <div id="active-annotation-box" class="bg-slate-800/90 rounded-xl p-4 border border-amber-500/40">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Sorotan Aktif</span>
+                        <p id="annotation-title" class="font-bold text-white mt-1 text-sm sm:text-base">Klik bagian berwarna pada naskah</p>
+                        <p id="annotation-desc" class="text-slate-300 text-xs sm:text-sm mt-1.5 leading-relaxed">Setiap penanda warna menunjukkan strategi penyusunan naskah dan teknik penyampaian vokal di atas panggung.</p>
+                    </div>
+
+                    <div id="speech-meta-notes" class="space-y-2.5 pt-2 text-xs sm:text-sm text-slate-300">
+                        <!-- Metadata pidato dirender JS -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================== -->
+        <!-- TAB 5: STUDIO LATIHAN BERPIDATO -->
+        <!-- ===================================================================== -->
+        <section id="tab-latihan" class="tab-content hidden space-y-8">
+            <!-- 1. GENERATOR TANTANGAN IMPROMPTU & TIMER -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Latihan Spontanitas & Berpikir Terstruktur</span>
+                        <h2 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">Generator Tantangan Pidato Impromptu</h2>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-2">
+                        <label for="impromptu-category" class="text-xs font-bold text-slate-600">Kategori:</label>
+                        <select id="impromptu-category" class="px-3.5 py-2 rounded-xl border border-slate-300 bg-slate-50 text-sm font-semibold text-navy-900 focus:outline-none focus:ring-2 focus:ring-amber-500">
+                            <option value="semua">Semua Kategori</option>
+                            <option value="pendidikan">Pendidikan & Kampus</option>
+                            <option value="sosial">Sosial & Teknologi</option>
+                            <option value="kehidupan">Kehidupan Sehari-hari</option>
+                            <option value="kreatif">Topik Kreatif / Unik</option>
+                        </select>
+                        <button onclick="generateImpromptuTopic()" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-sm font-bold shadow transition">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            Acak Topik Sekarang!
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-6">
+                    <!-- Kartu Topik & Panduan PREP -->
+                    <div class="lg:col-span-7 flex flex-col justify-between bg-slate-50 rounded-2xl p-6 border border-slate-200">
+                        <div>
+                            <div class="flex items-center justify-between">
+                                <span id="impromptu-badge" class="text-xs font-bold uppercase px-2.5 py-1 rounded bg-navy-900 text-amber-400">Pendidikan & Kampus</span>
+                                <span class="text-xs font-semibold text-slate-500">Gunakan kerangka PREP di bawah</span>
+                            </div>
+                            <div id="impromptu-topic-box" class="my-5 p-5 bg-white rounded-xl border-2 border-dashed border-amber-500/60 shadow-inner min-h-[100px] flex items-center">
+                                <p id="impromptu-topic-text" class="text-lg sm:text-xl font-extrabold text-navy-900 leading-snug">
+                                    "Apakah gelar sarjana masih menjadi jaminan utama kesuksesan karier di masa depan?"
+                                </p>
+                            </div>
+                        </div>
+
+                        <!-- Panduan Cepat PREP -->
+                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-2">
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs font-black text-amber-600">P - Point</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Nyatakan sikap/tesis Anda dengan tegas di awal.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs font-black text-amber-600">R - Reason</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Berikan 1-2 alasan logis mengapa hal itu benar.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs font-black text-amber-600">E - Example</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Sertakan contoh nyata, data, atau pengalaman.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-xl border border-slate-200">
+                                <span class="text-xs font-black text-amber-600">P - Point</span>
+                                <p class="text-xs text-slate-600 mt-0.5">Tutup dengan menegaskan kembali poin utama.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Timer Hitung Mundur Interaktif -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 flex flex-col justify-between border border-slate-800">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Timer Panggung Impromptu</span>
+                            <div class="grid grid-cols-3 gap-2 mt-3">
+                                <button onclick="setImpromptuTimer(30, 'Persiapan (30 Detik)')" id="timer-preset-30" class="timer-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border border-amber-500 transition">
+                                    30 Detik<br><span class="font-normal opacity-90">Persiapan</span>
+                                </button>
+                                <button onclick="setImpromptuTimer(60, 'Bicara Singkat (1 Menit)')" id="timer-preset-60" class="timer-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                                    1 Menit<br><span class="font-normal opacity-80">Bicara Cepat</span>
+                                </button>
+                                <button onclick="setImpromptuTimer(120, 'Pidato Penuh (2 Menit)')" id="timer-preset-120" class="timer-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition">
+                                    2 Menit<br><span class="font-normal opacity-80">Bicara Penuh</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="my-6 text-center">
+                            <p id="timer-mode-label" class="text-xs font-semibold uppercase tracking-wider text-slate-400">Persiapan (30 Detik)</p>
+                            <div id="timer-display" class="text-5xl sm:text-6xl font-black tracking-tight text-white my-2 font-mono">00:30</div>
+                            <!-- Progress Bar -->
+                            <div class="w-full h-3 bg-slate-800 rounded-full overflow-hidden mt-3 border border-slate-700">
+                                <div id="timer-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 100%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-3 gap-2">
+                            <button onclick="startImpromptuTimer()" id="btn-timer-start" class="px-3 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm transition">
+                                Mulai
+                            </button>
+                            <button onclick="pauseImpromptuTimer()" class="px-3 py-2.5 rounded-xl bg-slate-700 hover:bg-slate-600 text-white font-bold text-sm transition">
+                                Jeda
+                            </button>
+                            <button onclick="resetImpromptuTimer()" class="px-3 py-2.5 rounded-xl bg-rose-600/80 hover:bg-rose-600 text-white font-bold text-sm transition">
+                                Reset
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 2. TELEPROMPTER LATIHAN MANDIRI -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200 space-y-5">
+                <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-200 pb-5">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Simulasi Membaca Naskah & Kontrol Tempo</span>
+                        <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Teleprompter Latihan Mandiri</h2>
+                    </div>
+                    <!-- Muat Contoh Naskah Cepat -->
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span class="text-xs font-bold text-slate-500">Muat Naskah:</span>
+                        <button onclick="loadSampleToTeleprompter(0)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 transition">1. Formal AI</button>
+                        <button onclick="loadSampleToTeleprompter(1)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 transition">2. Kasual TED</button>
+                        <button onclick="loadSampleToTeleprompter(2)" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 hover:bg-slate-200 text-navy-900 border border-slate-300 transition">3. Sambutan</button>
+                        <button onclick="toggleTeleprompterEdit()" id="btn-tp-edit" class="px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition">Edit Teks</button>
+                    </div>
+                </div>
+
+                <!-- Bar Kontrol Teleprompter -->
+                <div class="bg-slate-900 text-white p-4 rounded-xl flex flex-wrap items-center justify-between gap-4">
+                    <div class="flex items-center gap-2">
+                        <button onclick="toggleTeleprompterScroll()" id="btn-tp-play" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm transition">
+                            <svg id="tp-play-icon" class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+                            <span id="tp-play-text">Mulai Gulir</span>
+                        </button>
+                        <button onclick="resetTeleprompter()" class="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm border border-slate-700 transition">
+                            Kembali ke Atas
+                        </button>
+                    </div>
+
+                    <!-- Pengaturan Kecepatan & Ukuran Huruf -->
+                    <div class="flex flex-wrap items-center gap-4 text-xs sm:text-sm">
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-400 font-semibold">Kecepatan:</span>
+                            <select id="tp-speed" class="bg-slate-800 border border-slate-700 rounded-lg px-2.5 py-1.5 text-white font-semibold">
+                                <option value="1">Lambat (1x)</option>
+                                <option value="2" selected>Sedang (2x)</option>
+                                <option value="3.5">Cepat (3.5x)</option>
+                            </select>
+                        </div>
+
+                        <div class="flex items-center gap-2">
+                            <span class="text-slate-400 font-semibold">Ukuran Huruf:</span>
+                            <button onclick="changeTpFontSize(-4)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold border border-slate-700">A-</button>
+                            <span id="tp-font-label" class="font-mono w-10 text-center">28px</span>
+                            <button onclick="changeTpFontSize(4)" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 font-bold border border-slate-700">A+</button>
+                        </div>
+
+                        <!-- Stopwatch Durasi Bicara -->
+                        <div class="flex items-center gap-2 bg-slate-800 px-3 py-1.5 rounded-lg border border-slate-700">
+                            <span class="w-2 h-2 rounded-full bg-rose-500 animate-pulse"></span>
+                            <span class="text-slate-400 text-xs">Durasi:</span>
+                            <span id="tp-stopwatch" class="font-mono font-bold text-amber-400">00:00</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Layar Teleprompter / Editor Teks -->
+                <div class="relative rounded-2xl overflow-hidden border-2 border-slate-800 bg-navy-950">
+                    <!-- Garis Fokus Pembaca (Eye-line Guide) -->
+                    <div id="tp-focus-line" class="pointer-events-none absolute inset-x-0 top-1/3 h-16 border-y-2 border-amber-500/50 bg-amber-500/10 flex items-center justify-between px-3 z-10">
+                        <span class="text-amber-500 font-bold text-xs">▶ BACA DI SINI</span>
+                        <span class="text-amber-500 font-bold text-xs">◀</span>
+                    </div>
+
+                    <!-- Area Gulir Teks -->
+                    <div id="tp-screen" class="teleprompter-container h-80 sm:h-96 overflow-y-auto px-6 sm:px-14 py-28 text-white font-sans font-bold leading-relaxed text-center select-none" style="font-size: 28px;">
+                        <!-- Teks Teleprompter Diisi JS -->
+                    </div>
+
+                    <!-- Textarea Mode Edit (Tersembunyi secara default) -->
+                    <textarea id="tp-editor" class="hidden w-full h-80 sm:h-96 p-6 bg-slate-900 text-white font-sans text-base leading-relaxed focus:outline-none" placeholder="Tempel atau ketik naskah pidato Anda di sini..."></textarea>
+                </div>
+            </div>
+
+            <!-- 3. RUBRIK & KALKULATOR EVALUASI DIRI / PEER REVIEW -->
+            <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-sm border border-slate-200">
+                <div class="border-b border-slate-200 pb-5 mb-6">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-600">Asesmen Performa Kelas</span>
+                    <h2 class="text-2xl font-extrabold text-navy-900 mt-1">Rubrik & Kalkulator Evaluasi Pidato (Peer Review)</h2>
+                    <p class="text-slate-600 text-sm mt-1">Berikan skor 1 (Perlu Banyak Latihan) hingga 5 (Sangat Memukau) untuk setiap indikator performa orator.</p>
+                </div>
+
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    <!-- 5 Kriteria Penilaian (Kiri) -->
+                    <div id="rubric-criteria-list" class="lg:col-span-7 space-y-4">
+                        <!-- Diisi oleh JS -->
+                    </div>
+
+                    <!-- Kartu Hasil Skor & Rekomendasi (Kanan) -->
+                    <div class="lg:col-span-5 bg-navy-900 text-white rounded-2xl p-6 sm:p-8 shadow-lg border border-slate-800 sticky top-28">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-400">Hasil Kalkulasi Performa</span>
+                        <div class="flex items-baseline gap-3 mt-2">
+                            <span id="rubric-total-score" class="text-5xl font-black text-white">15</span>
+                            <span class="text-xl font-bold text-slate-400">/ 25 Poin</span>
+                            <span id="rubric-percentage" class="ml-auto px-3 py-1 rounded-full text-sm font-extrabold bg-amber-500/20 text-amber-400 border border-amber-500/30">60%</span>
+                        </div>
+
+                        <div class="mt-5 p-4 rounded-xl bg-slate-800 border border-slate-700">
+                            <p class="text-xs text-slate-400 uppercase font-bold">Kategori Level Orator:</p>
+                            <h3 id="rubric-level-title" class="text-xl font-extrabold text-amber-400 mt-1">Orator Berkembang (Competent Speaker)</h3>
+                            <p id="rubric-level-desc" class="text-sm text-slate-300 mt-2 leading-relaxed">Struktur pesan sudah tersampaikan dengan cukup jelas, namun masih membutuhkan penguatan pada dinamika vokal dan daya ikat pembukaan/penutup.</p>
+                        </div>
+
+                        <div class="mt-5">
+                            <p class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Fokus Rekomendasi Perbaikan:</p>
+                            <div id="rubric-recommendation" class="text-sm text-slate-200 bg-slate-800/60 p-4 rounded-xl border border-slate-700/80 leading-relaxed">
+                                <!-- Dirender JS -->
+                            </div>
+                        </div>
+
+                        <button onclick="resetRubric()" class="mt-6 w-full py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm font-bold border border-slate-700 transition">
+                            Reset Penilaian ke Awal
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER AKADEMIK -->
+    <footer class="bg-navy-950 text-slate-400 border-t border-slate-800 mt-12 py-6">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+            <p class="font-semibold text-slate-300">Modul Pembelajaran Interaktif Public Speaking • Seni & Teknik Berpidato</p>
+            <p>Dirancang untuk Perkuliahan, Pelatihan Retorika, dan Simulasi Mandiri</p>
+        </div>
+    </footer>
+
+    <!-- ===================================================================== -->
+    <!-- LOGIKA JAVASCRIPT INTERAKTIF -->
+    <!-- ===================================================================== -->
+    <script>
+        // ---------------------------------------------------------------------
+        // 1. DATA & LOGIKA TAB 1: JENIS PIDATO & MINI KUIS
+        // ---------------------------------------------------------------------
+        const dataJenisPidato = {
+            tujuan: [
+                {
+                    id: 'informatif',
+                    title: 'Pidato Informatif',
+                    subtitle: 'Menyampaikan Pengetahuan & Pemahaman',
+                    badge: 'Tujuan • Edukasi',
+                    definisi: 'Pidato yang bertujuan utama memberikan informasi, fakta, konsep, atau pemahaman baru secara objektif dan sistematis kepada audiens tanpa memaksakan perubahan sikap.',
+                    situasi: 'Kuliah umum, seminar ilmiah, laporan tahunan organisasi, presentasi hasil riset, atau penyuluhan kesehatan masyarakat.',
+                    kelebihan: 'Membangun otoritas intelektual pembicara, memperjelas isu kompleks menjadi mudah dipahami, dan minim resistensi emosional.',
+                    risiko: 'Berpotensi terasa membosankan, terlalu teknis, atau terdengar seperti membacakan buku teks jika tidak diselingi ilustrasi.',
+                    tips: 'Gunakan analogi sederhana untuk istilah rumit, batasi maksimal 3 poin utama, dan visualisasikan data dengan perbandingan nyata.'
+                },
+                {
+                    id: 'persuasif',
+                    title: 'Pidato Persuasif',
+                    subtitle: 'Mengubah Keyakinan & Menggerakkan Aksi',
+                    badge: 'Tujuan • Pengaruh',
+                    definisi: 'Pidato yang dirancang secara strategis untuk memengaruhi pikiran, menyentuh emosi, mengubah sudut pandang, serta mendorong audiens mengambil tindakan nyata.',
+                    situasi: 'Kampanye sosial, orasi kepemimpinan, pidato penggalangan dana, peluncuran gagasan inovasi, atau ajakan gerakan lingkungan.',
+                    kelebihan: 'Mampu menciptakan momentum perubahan kolektif dan meninggalkan dampak emosional yang kuat di benak pendengar.',
+                    risiko: 'Jika terlalu memaksa atau minim bukti logis, audiens akan merasa dimanipulasi dan bersikap defensif.',
+                    tips: 'Padukan segitiga retorika Aristoteles: Ethos (kredibilitas), Pathos (empati/cerita), dan Logos (data logis), lalu tutup dengan Call to Action yang spesifik.'
+                },
+                {
+                    id: 'rekreatif',
+                    title: 'Pidato Rekreatif (Menghibur)',
+                    subtitle: 'Mencairkan Suasana & Membangun Keakraban',
+                    badge: 'Tujuan • Apresiasi & Hangat',
+                    definisi: 'Pidato yang bertujuan menyenangkan, menghibur, dan mempererat ikatan emosional audiens melalui humor cerdas, kisah ringan, atau refleksi hangat.',
+                    situasi: 'Resepsi pernikahan, malam keakraban kampus, jamuan makan malam (gala dinner), perayaan ulang tahun institusi, atau acara reuni.',
+                    kelebihan: 'Menciptakan atmosfer positif yang cair dan membuat audiens merasa dekat secara personal dengan pembicara.',
+                    risiko: 'Terjebak pada lelucon garing, menyinggung sensitivitas pihak tertentu (SARA/fisik), atau kehilangan pesan inti karena terlalu banyak bercanda.',
+                    tips: 'Gunakan humor observasional atau self-deprecating humor (menertawakan kekonyolan diri sendiri secara elegan) yang tetap relevan dengan tema acara.'
+                },
+                {
+                    id: 'argumentatif',
+                    title: 'Pidato Argumentatif',
+                    subtitle: 'Membuktikan Kebenaran Tesis & Membantah Keraguan',
+                    badge: 'Tujuan • Dialektika',
+                    definisi: 'Pidato yang berfokus pada pembuktian suatu posisi/tesis secara mendalam berdasarkan premis, bukti empiris, dan penalaran logis untuk menjawab kontroversi.',
+                    situasi: 'Sidang parlemen/DPR, debat publik kebijakan, forum diskusi panel, sidang akademik, atau pembelaan hukum.',
+                    kelebihan: 'Sangat kuat secara rasional, tahan uji terhadap kritik, dan meyakinkan audiens yang berpikir kritis dan skeptis.',
+                    risiko: 'Terdengar kaku, konfrontatif, atau terlalu dingin jika pembicara mengabaikan aspek empati kepada pihak yang berbeda pandangan.',
+                    tips: 'Akui terlebih dahulu argumen terkuat lawan bicara (concession), lalu patahkan secara elegan menggunakan data yang lebih komprehensif.'
+                }
+            ],
+            metode: [
+                {
+                    id: 'impromptu',
+                    title: 'Metode Impromptu (Serta-Merta)',
+                    subtitle: 'Berbicara Spontan Tanpa Persiapan Naskah',
+                    badge: 'Metode • Spontan',
+                    definisi: 'Penyampaian pidato secara langsung tanpa persiapan tertulis sebelumnya, mengandalkan wawasan, pengalaman, dan ketangkasan berpikir pembicara.',
+                    situasi: 'Diminta mendadak memberi sambutan di acara warga, sesi tanya jawab kritis, atau rapat darurat.',
+                    kelebihan: 'Sangat autentik, segar, responsif terhadap situasi ruangan saat itu, dan mencerminkan penguasaan materi sejati.',
+                    risiko: 'Rentan melantur (berputar-putar), gugup berlebih, banyak filler words ("eee...", "anu..."), atau lupa poin penting.',
+                    tips: 'Tarik napas 3 detik sebelum bicara, lalu langsung kunci struktur pikiran menggunakan rumus PREP (Point, Reason, Example, Point).'
+                },
+                {
+                    id: 'manuskrip',
+                    title: 'Metode Manuskrip (Membaca Naskah)',
+                    subtitle: 'Penyampaian Presisi Kata demi Kata',
+                    badge: 'Metode • Presisi Tinggi',
+                    definisi: 'Pidato yang dibacakan secara utuh dari naskah tertulis yang telah disiapkan sebelumnya demi menjaga akurasi diksi, angka, dan kebijakan.',
+                    situasi: 'Pidato kenegaraan Presiden, pernyataan resmi diplomatik, pembacaan putusan hukum, atau pidato ilmiah konferensi internasional.',
+                    kelebihan: 'Zero-error pada data krusial, pilihan kata terukur dengan sangat baik, dan durasi waktu dapat dikontrol hingga hitungan detik.',
+                    risiko: 'Minim kontak mata dengan audiens, intonasi cenderung datar seperti membaca berita, dan gerak tubuh kaku di belakang podium.',
+                    tips: 'Cetak naskah dengan font besar (14-16pt), beri tanda garis miring (/) untuk jeda napas, dan latih teknik "angkat mata di setiap akhir kalimat".'
+                },
+                {
+                    id: 'memoriter',
+                    title: 'Metode Memoriter (Hafalan)',
+                    subtitle: 'Menghafal Naskah Secara Menyeluruh',
+                    badge: 'Metode • Teatrikal',
+                    definisi: 'Pidato yang ditulis lengkap terlebih dahulu kemudian dihafalkan kata demi kata sehingga pembicara tampil tanpa membawa catatan sama sekali.',
+                    situasi: 'Lomba pidato pelajar/mahasiswa, monolog panggung, pembukaan presentasi produk berskala besar, atau pidato seremonial pendek.',
+                    kelebihan: 'Pembicara bebas bergerak ke seluruh panggung, kontak mata 100% tertuju pada audiens, dan gestur dapat dirancang secara dramatis.',
+                    risiko: 'Bahaya "blank" (lupa ingatan mendadak) di tengah panggung yang dapat memicu kepanikan total, serta rawan terdengar seperti robot yang menghafal.',
+                    tips: 'Jangan menghafal kata per kata seperti puisi, melainkan hafalkan urutan gagasan tiap paragraf dan latih transisi antarparagraf.'
+                },
+                {
+                    id: 'ekstemporan',
+                    title: 'Metode Ekstemporan (Garis Besar)',
+                    subtitle: 'Standar Emas Orator Profesional',
+                    badge: 'Metode • Paling Direkomendasikan',
+                    definisi: 'Pidato yang dipersiapkan secara matang melalui kerangka garis besar (outline) dan poin-poin kunci pada kartu kecil (cue cards), lalu dikembangkan secara alami saat berbicara.',
+                    situasi: 'TED Talks, kuliah dosen, seminar profesional, khotbah, dan pidato kepemimpinan modern.',
+                    kelebihan: 'Menggabungkan struktur rapi ala manuskrip dengan keluwesan ekspresi ala impromptu. Terasa sangat alami namun tetap terarah.',
+                    risiko: 'Membutuhkan jam terbang latihan agar pengembangan kalimat spontan tidak melebihi batas durasi waktu yang ditetapkan.',
+                    tips: 'Tuliskan hanya kata kunci (maksimal 3-5 kata per baris) di kartu ukuran saku, dan hafalkan kalimat pembuka serta kalimat penutup secara presisi.'
+                }
+            ]
+        };
+
+        let currentJenisCategory = 'tujuan';
+        let selectedJenisId = 'informatif';
+
+        function filterJenis(category) {
+            currentJenisCategory = category;
+            selectedJenisId = dataJenisPidato[category][0].id;
+
+            // Update styling tombol filter
+            const btnTujuan = document.getElementById('btn-filter-tujuan');
+            const btnMetode = document.getElementById('btn-filter-metode');
+            if (category === 'tujuan') {
+                btnTujuan.className = 'px-4 py-2.5 rounded-lg text-sm font-bold bg-navy-900 text-white shadow transition';
+                btnMetode.className = 'px-4 py-2.5 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition';
+            } else {
+                btnMetode.className = 'px-4 py-2.5 rounded-lg text-sm font-bold bg-navy-900 text-white shadow transition';
+                btnTujuan.className = 'px-4 py-2.5 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition';
+            }
+
+            renderJenisSection();
+        }
+
+        function selectJenisItem(id) {
+            selectedJenisId = id;
+            renderJenisSection();
+        }
+
+        function renderJenisSection() {
+            const list = dataJenisPidato[currentJenisCategory];
+            const listContainer = document.getElementById('jenis-cards-list');
+            const detailContainer = document.getElementById('jenis-detail-panel');
+
+            listContainer.innerHTML = list.map(item => {
+                const isSelected = item.id === selectedJenisId;
+                return `
+                    <button onclick="selectJenisItem('${item.id}')" class="text-left p-5 rounded-2xl border-2 transition flex items-start justify-between gap-3 ${isSelected ? 'border-amber-600 bg-navy-900 text-white shadow-md' : 'border-slate-200 bg-white hover:border-amber-500/60 text-navy-900'}">
+                        <div>
+                            <span class="text-xs font-bold uppercase tracking-wider px-2 py-0.5 rounded ${isSelected ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-600'}">${item.badge}</span>
+                            <h3 class="text-lg font-extrabold mt-2">${item.title}</h3>
+                            <p class="text-xs sm:text-sm mt-0.5 ${isSelected ? 'text-slate-300' : 'text-slate-500'}">${item.subtitle}</p>
+                        </div>
+                        <svg class="w-5 h-5 shrink-0 mt-1 ${isSelected ? 'text-amber-400' : 'text-slate-400'}" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>
+                    </button>
+                `;
+            }).join('');
+
+            const activeItem = list.find(i => i.id === selectedJenisId) || list[0];
+            detailContainer.innerHTML = `
+                <div class="space-y-5">
+                    <div class="border-b border-slate-200 pb-4">
+                        <span class="text-xs font-extrabold uppercase tracking-wider text-amber-600">${activeItem.badge}</span>
+                        <h3 class="text-2xl sm:text-3xl font-extrabold text-navy-900 mt-1">${activeItem.title}</h3>
+                        <p class="text-slate-700 mt-3 leading-relaxed text-base">${activeItem.definisi}</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            <div class="flex items-center gap-2 text-navy-900 font-bold text-sm mb-1.5">
+                                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path></svg>
+                                Situasi Penggunaan Ideal
+                            </div>
+                            <p class="text-sm text-slate-600 leading-relaxed">${activeItem.situasi}</p>
+                        </div>
+
+                        <div class="bg-emerald-50/70 p-4 rounded-xl border border-emerald-200">
+                            <div class="flex items-center gap-2 text-emerald-900 font-bold text-sm mb-1.5">
+                                <svg class="w-4 h-4 text-emerald-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                                Kelebihan Utama
+                            </div>
+                            <p class="text-sm text-emerald-900/90 leading-relaxed">${activeItem.kelebihan}</p>
+                        </div>
+
+                        <div class="bg-rose-50/70 p-4 rounded-xl border border-rose-200">
+                            <div class="flex items-center gap-2 text-rose-900 font-bold text-sm mb-1.5">
+                                <svg class="w-4 h-4 text-rose-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                                Risiko & Tantangan
+                            </div>
+                            <p class="text-sm text-rose-900/90 leading-relaxed">${activeItem.risiko}</p>
+                        </div>
+
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-300">
+                            <div class="flex items-center gap-2 text-amber-900 font-bold text-sm mb-1.5">
+                                <svg class="w-4 h-4 text-amber-600" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                Tips Praktis Panggung
+                            </div>
+                            <p class="text-sm text-amber-950 leading-relaxed font-medium">${activeItem.tips}</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Data Mini Kuis Tab 1
+        const quizData = [
+            {
+                scenario: 'Seorang Menteri Luar Negeri harus menyampaikan sikap resmi pemerintah Indonesia di Sidang Umum PBB terkait konflik geopolitik di mana setiap diksi memiliki konsekuensi diplomatik yang sensitif.',
+                question: 'Metode penyampaian pidato apakah yang paling wajib digunakan?',
+                options: ['Impromptu (Serta-merta)', 'Manuskrip (Membaca Naskah)', 'Memoriter (Hafalan Penuh)', 'Rekreatif Spontan'],
+                correct: 1,
+                explanation: 'Tepat! Dalam forum diplomatik dan kenegaraan yang sensitif, metode Manuskrip wajib digunakan agar tidak terjadi kesalahan diksi, angka, atau pernyataan kebijakan.'
+            },
+            {
+                scenario: 'Anda diundang sebagai pembicara utama dalam acara "Inspiration Talk" untuk 300 mahasiswa baru. Anda ingin tampil luwes bergerak di panggung, menjaga kontak mata, namun tetap terstruktur dengan alur cerita yang matang.',
+                question: 'Metode apa yang menjadi standar emas untuk situasi ini?',
+                options: ['Ekstemporan (Garis Besar / Cue Cards)', 'Manuskrip Lengkap', 'Impromptu Tanpa Persiapan', 'Pidato Argumentatif Sidang'],
+                correct: 0,
+                explanation: 'Benar! Metode Ekstemporan memungkinkan pembicara menguasai kerangka ide secara terstruktur sekaligus bebas berinteraksi dan menatap audiens secara alami.'
+            },
+            {
+                scenario: 'Saat menghadiri acara syukuran kelulusan sahabat Anda, pembawa acara tiba-tiba menyerahkan mikrofon dan meminta Anda sepatah dua patah kata kenangan lucu bersama wisudawan.',
+                question: 'Kombinasi jenis dan metode pidato apakah yang terjadi pada situasi tersebut?',
+                options: ['Argumentatif & Manuskrip', 'Informatif & Memoriter', 'Rekreatif & Impromptu', 'Persuasif & Ekstemporan'],
+                correct: 2,
+                explanation: 'Luar biasa! Karena diminta mendadak (Impromptu) dan tujuannya menghangatkan suasana perayaan (Rekreatif), kombinasi keduanya adalah jawaban yang paling akurat.'
+            },
+            {
+                scenario: 'Seorang aktivis lingkungan berpidato di depan dewan kota dengan menyajikan data polusi udara, kisah nyata anak-anak penderita ISPA, lalu menutupnya dengan ajakan menandatangani petisi pembatasan emisi.',
+                question: 'Berdasarkan tujuannya, pidato tersebut tergolong jenis pidato apa?',
+                options: ['Pidato Rekreatif', 'Pidato Persuasif', 'Pidato Informatif Murni', 'Pidato Manuskrip'],
+                correct: 1,
+                explanation: 'Tepat sekali! Pidato ini memadukan data logis dan sentuhan empati untuk mendorong audiens melakukan tindakan nyata (menandatangani petisi), yang merupakan ciri khas Pidato Persuasif.'
+            }
+        ];
+
+        let currentQuizIdx = 0;
+        let quizScore = 0;
+        let quizAnswered = false;
+
+        function renderQuiz() {
+            const q = quizData[currentQuizIdx];
+            document.getElementById('quiz-progress').textContent = `Kasus ${currentQuizIdx + 1} dari ${quizData.length}`;
+            document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore}`;
+
+            const container = document.getElementById('quiz-container');
+            container.innerHTML = `
+                <div class="bg-slate-800/80 rounded-xl p-5 border border-slate-700">
+                    <p class="text-xs font-bold uppercase tracking-wider text-amber-400 mb-1">Studi Kasus:</p>
+                    <p class="text-base sm:text-lg text-slate-100 leading-relaxed">"${q.scenario}"</p>
+                    <p class="font-bold text-white mt-4 text-sm sm:text-base">${q.question}</p>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-4">
+                    ${q.options.map((opt, idx) => `
+                        <button onclick="answerQuiz(${idx})" id="quiz-opt-${idx}" class="text-left p-4 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-sm sm:text-base font-semibold text-white transition flex items-center gap-3">
+                            <span class="w-7 h-7 rounded-lg bg-slate-700 text-amber-400 font-bold flex items-center justify-center shrink-0">${String.fromCharCode(65 + idx)}</span>
+                            <span>${opt}</span>
+                        </button>
+                    `).join('')}
+                </div>
+
+                <div id="quiz-feedback" class="hidden mt-4 p-4 rounded-xl border text-sm sm:text-base"></div>
+            `;
+            quizAnswered = false;
+        }
+
+        function answerQuiz(selectedIdx) {
+            if (quizAnswered) return;
+            quizAnswered = true;
+
+            const q = quizData[currentQuizIdx];
+            const isCorrect = selectedIdx === q.correct;
+            if (isCorrect) quizScore += 25;
+
+            document.getElementById('quiz-score-badge').textContent = `Skor: ${quizScore}`;
+
+            // Warnai opsi
+            q.options.forEach((_, idx) => {
+                const btn = document.getElementById(`quiz-opt-${idx}`);
+                btn.disabled = true;
+                if (idx === q.correct) {
+                    btn.className = 'text-left p-4 rounded-xl bg-emerald-900/80 border-2 border-emerald-400 text-sm sm:text-base font-bold text-white flex items-center gap-3';
+                } else if (idx === selectedIdx && !isCorrect) {
+                    btn.className = 'text-left p-4 rounded-xl bg-rose-900/80 border-2 border-rose-400 text-sm sm:text-base font-bold text-white flex items-center gap-3';
+                } else {
+                    btn.className = 'text-left p-4 rounded-xl bg-slate-800/40 border border-slate-800 text-sm sm:text-base text-slate-500 flex items-center gap-3';
+                }
+            });
+
+            const fb = document.getElementById('quiz-feedback');
+            fb.classList.remove('hidden');
+            fb.className = `mt-4 p-4 rounded-xl border text-sm sm:text-base flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${isCorrect ? 'bg-emerald-950/90 border-emerald-500 text-emerald-100' : 'bg-amber-950/90 border-amber-500 text-amber-100'}`;
+            
+            const isLast = currentQuizIdx === quizData.length - 1;
+            fb.innerHTML = `
+                <div>
+                    <p class="font-extrabold ${isCorrect ? 'text-emerald-400' : 'text-amber-400'}">${isCorrect ? '✓ Analisis Tepat!' : '✕ Kurang Tepat'}</p>
+                    <p class="mt-1 text-sm">${q.explanation}</p>
+                </div>
+                <button onclick="${isLast ? 'resetQuiz()' : 'nextQuiz()'}" class="px-4 py-2 rounded-lg bg-amber-600 hover:bg-amber-500 text-white font-bold text-sm shrink-0 self-start sm:self-center">
+                    ${isLast ? 'Ulangi Kuis' : 'Kasus Berikutnya →'}
+                </button>
+            `;
+        }
+
+        function nextQuiz() {
+            currentQuizIdx++;
+            renderQuiz();
+        }
+
+        function resetQuiz() {
+            currentQuizIdx = 0;
+            quizScore = 0;
+            renderQuiz();
+        }
+
+        // ---------------------------------------------------------------------
+        // 2. DATA & LOGIKA TAB 2: SENI & TEKNIK (FORMAL VS KASUAL + 3 BABAK)
+        // ---------------------------------------------------------------------
+        const comparisonAspects = [
+            {
+                aspect: '1. Pembukaan (Hook & Protokoler)',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z"></path>',
+                formal: 'Didahului sapaan penghormatan berjenjang sesuai tata protokoler (dari pejabat tertinggi ke umum), ucapan syukur, lalu masuk ke latar belakang isu secara deduktif.',
+                kasual: 'Langsung melompat ke Hook (cerita pribadi, pertanyaan mengejutkan, atau fakta unik) di 15 detik pertama sebelum menyapa audiens secara hangat dan setara.'
+            },
+            {
+                aspect: '2. Olah Vokal (Intonasi, Tempo, & Jeda)',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path>',
+                formal: 'Artikulasi sangat tegas dan bulat, tempo sedang-lambat (110–130 kata/menit), nada berwibawa dan stabil, dengan jeda dramatis di setiap akhir pernyataan kebijakan.',
+                kasual: 'Dinamis dan ekspresif seperti percakapan (conversational tone), tempo bervariasi (130–160 kata/menit), naik-turun nada mengikuti emosi cerita, serta jeda sebelum punchline.'
+            },
+            {
+                aspect: '3. Bahasa Tubuh & Kontak Mata',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>',
+                formal: 'Berdiri tegak di podium atau titik tengah, gestur tangan terukur di area dada (power zone), gerakan minimalis penuh wibawa, kontak mata menyapu seluruh ruangan secara merata.',
+                kasual: 'Bebas menjelajah panggung (stage blocking) tanpa penghalang podium, gestur terbuka dan ekspresif, ekspresi wajah cair, dan kontak mata personal selama 3–5 detik per individu.'
+            },
+            {
+                aspect: '4. Pilihan Diksi & Sapaan',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path>',
+                formal: 'Menggunakan Bahasa Indonesia baku sesuai EYD, istilah teknis/akademik yang presisi, serta kata ganti orang pertama jamak seperti "Kami" atau "Hadirin sekalian".',
+                kasual: 'Bahasa sehari-hari yang renyah dan komunikatif, kaya akan metafora visual, menyisipkan istilah populer yang relevan, dan menggunakan sapaan akrab seperti "Teman-teman" atau "Kita".'
+            },
+            {
+                aspect: '5. Interaksi dengan Audiens',
+                icon: '<path stroke-linecap="round" stroke-linejoin="round" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path>',
+                formal: 'Interaksi bersifat satu arah (monolog terstruktur) hingga sesi tanya jawab resmi dibuka oleh moderator; menjaga jarak profesional yang terhormat.',
+                kasual: 'Interaksi dua arah secara langsung: meminta audiens mengangkat tangan ("Siapa di sini yang pernah...?"), melempar pertanyaan retoris interaktif, dan merespons tawa atau anggukan audiens.'
+            }
+        ];
+
+        let compareMode = 'side-by-side';
+
+        function setCompareMode(mode) {
+            compareMode = mode;
+            ['side-by-side', 'formal', 'kasual'].forEach(m => {
+                const btn = document.getElementById(m === 'side-by-side' ? 'btn-mode-both' : `btn-mode-${m}`);
+                if (m === mode) {
+                    btn.className = 'px-3.5 py-2 rounded-lg text-sm font-bold bg-navy-900 text-white shadow transition';
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-lg text-sm font-bold text-slate-600 hover:text-navy-900 transition';
+                }
+            });
+            renderComparisonGrid();
+        }
+
+        function renderComparisonGrid() {
+            const container = document.getElementById('comparison-grid');
+            container.innerHTML = comparisonAspects.map(item => `
+                <div class="bg-white rounded-2xl p-5 sm:p-6 shadow-sm border border-slate-200">
+                    <div class="flex items-center gap-2.5 pb-3 mb-4 border-b border-slate-100">
+                        <div class="w-8 h-8 rounded-lg bg-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">${item.icon}</svg>
+                        </div>
+                        <h3 class="font-extrabold text-navy-900 text-base sm:text-lg">${item.aspect}</h3>
+                    </div>
+
+                    <div class="grid grid-cols-1 ${compareMode === 'side-by-side' ? 'md:grid-cols-2' : 'grid-cols-1'} gap-4">
+                        ${compareMode !== 'kasual' ? `
+                        <div class="bg-slate-50 p-4 rounded-xl border-l-4 border-navy-900">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-navy-900">Pidato Formal</span>
+                            <p class="text-sm sm:text-base text-slate-700 mt-1.5 leading-relaxed">${item.formal}</p>
+                        </div>` : ''}
+
+                        ${compareMode !== 'formal' ? `
+                        <div class="bg-amber-50/70 p-4 rounded-xl border-l-4 border-amber-600">
+                            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-700">Pidato Kasual</span>
+                            <p class="text-sm sm:text-base text-slate-800 mt-1.5 leading-relaxed">${item.kasual}</p>
+                        </div>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Data Anatomi 3 Babak
+        const actDetails = {
+            pembukaan: {
+                title: 'Babak 1: Pembukaan (The Hook & Bridge)',
+                goal: 'Mematahkan distraksi pikiran audiens dalam 15 detik pertama dan menjawab pertanyaan batin mereka: "Mengapa saya harus peduli dengan topik ini?"',
+                formulas: [
+                    {
+                        name: '1. Hook Pertanyaan Retoris Tajam',
+                        formal: '"Hadirin yang terhormat, pernahkah kita membayangkan bagaimana wajah dunia kerja sepuluh tahun mendatang jika pendidikan kita hari ini masih memakai kurikulum masa lalu?"',
+                        kasual: '"Coba angkat tangan, siapa di ruangan ini yang pagi tadi mengecek notifikasi ponsel bahkan sebelum sempat minum air putih?"'
+                    },
+                    {
+                        name: '2. Hook Fakta / Statistik Mengejutkan',
+                        formal: '"Data menunjukkan bahwa lebih dari 60 persen waktu produktif generasi muda saat ini terserap oleh konsumsi informasi pasif di layar digital."',
+                        kasual: '"Rata-rata manusia membuka ponselnya 96 kali sehari. Artinya, setiap 10 menit sekali, fokus kita dicuri oleh layar seukuran telapak tangan."'
+                    },
+                    {
+                        name: '3. Hook Cerita Mikro (Anecdotes)',
+                        formal: '"Tiga bulan lalu, dalam kunjungan kerja ke sebuah desa pesisir, saya bertemu seorang guru honorer yang mengajar tiga kelas sekaligus tanpa jaringan internet."',
+                        kasual: '"Tahun 2019, saya berdiri di depan 50 orang, lutut gemetar, suara tercekat, dan saya lupa seluruh kalimat pembuka saya selama 10 detik yang terasa seperti seabad."'
+                    }
+                ]
+            },
+            isi: {
+                title: 'Babak 2: Pengembangan Isi (Rule of Three + Formula PREP)',
+                goal: 'Otak manusia paling mudah mengingat informasi yang dikelompokkan dalam 3 pilar. Setiap pilar wajib diisi menggunakan siklus PREP agar tidak terdengar seperti opini kosong.',
+                formulas: [
+                    {
+                        name: 'Rumus PREP dalam Satu Pilar Argumen',
+                        formal: '<strong>[P - Point]</strong> Literasi digital harus menjadi kurikulum wajib. <strong>[R - Reason]</strong> Sebab kecepatan arus informasi tanpa filter memicu polarisasi sosial. <strong>[E - Example]</strong> Terbukti dari meningkatnya disinformasi menjelang pemilu tahun lalu. <strong>[P - Point]</strong> Oleh karena itu, penguatan nalar kritis adalah benteng utama bangsa.',
+                        kasual: '<strong>[P - Point]</strong> Berhenti takut pada kritik. <strong>[R - Reason]</strong> Karena kritik adalah cermin gratis untuk melihat titik buta kita. <strong>[E - Example]</strong> Dulu presentasi saya ditolak 4 kali sebelum akhirnya lolos kompetisi nasional berkat catatan pedas juri. <strong>[P - Point]</strong> Jadi, peluklah kritik sebagai bahan bakar tumbuh."'
+                    }
+                ]
+            },
+            penutup: {
+                title: 'Babak 3: Penutup (Summary & The Clincher)',
+                goal: 'Jangan pernah menutup pidato dengan kalimat lemah seperti "Sekian pidato saya, mohon maaf jika ada salah kata." Akhiri di puncak energi dengan kalimat yang terngiang lama.',
+                formulas: [
+                    {
+                        name: '1. Teknik Call to Action (Ajakan Bertindak Spesifik)',
+                        formal: '"Hadirin sekalian, perubahan besar tidak dimulai dari ruang rapat yang megah, melainkan dari keputusan kita hari ini. Mari kita wujudkan ekosistem kampus yang berintegritas mulai dari ruang kelas ini."',
+                        kasual: '"Keluar dari ruangan ini nanti, pilih satu ide yang paling membuat Anda takut, lalu ambil langkah pertamanya sebelum matahari terbenam hari ini."'
+                    },
+                    {
+                        name: '2. Teknik Bookend (Mengikat Kembali ke Cerita Pembuka)',
+                        formal: '"Kembali pada sosok guru pesisir yang saya ceritakan di awal tadi—kini sekolahnya telah terhubung internet berkat kolaborasi kita semua. Masa depan itu bukan ditunggu, melainkan dibangun."',
+                        kasual: '"Ingat tangan yang bergetar di atas panggung tahun 2019 tadi? Hari ini tangan yang sama memegang mikrofon di hadapan Anda. Jika saya bisa melaluinya, Anda pun pasti bisa."'
+                    }
+                ]
+            }
+        };
+
+        function selectAct(actKey) {
+            ['pembukaan', 'isi', 'penutup'].forEach(k => {
+                const btn = document.getElementById(`act-btn-${k}`);
+                if (k === actKey) {
+                    btn.className = 'act-card text-left p-5 rounded-xl border-2 border-amber-600 bg-amber-50/60 shadow-sm transition';
+                } else {
+                    btn.className = 'act-card text-left p-5 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+                }
+            });
+
+            const data = actDetails[actKey];
+            const box = document.getElementById('act-detail-box');
+            box.innerHTML = `
+                <h4 class="text-lg sm:text-xl font-extrabold text-navy-900">${data.title}</h4>
+                <p class="text-sm sm:text-base text-slate-600 mt-1 mb-5">${data.goal}</p>
+                <div class="space-y-4">
+                    ${data.formulas.map(f => `
+                        <div class="bg-white p-4 sm:p-5 rounded-xl border border-slate-200 space-y-3">
+                            <h5 class="font-bold text-amber-700 text-sm sm:text-base">${f.name}</h5>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-sm">
+                                <div class="p-3.5 rounded-lg bg-slate-50 border border-slate-200">
+                                    <span class="text-xs font-extrabold uppercase text-navy-900 block mb-1">Contoh Formal:</span>
+                                    <p class="text-slate-700 leading-relaxed">${f.formal}</p>
+                                </div>
+                                <div class="p-3.5 rounded-lg bg-amber-50/60 border border-amber-200">
+                                    <span class="text-xs font-extrabold uppercase text-amber-800 block mb-1">Contoh Kasual:</span>
+                                    <p class="text-slate-800 leading-relaxed">${f.kasual}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // ---------------------------------------------------------------------
+        // 3. DATA & LOGIKA TAB 3: GAYA BAHASA & RETORIKA
+        // ---------------------------------------------------------------------
+        const rhetoricDevices = [
+            {
+                name: '1. Anafora (Repetisi Awal)',
+                tag: 'Ritme & Penekanan',
+                desc: 'Pengulangan kata atau frasa yang sama pada awal beberapa kalimat berturut-turut untuk menciptakan irama hipnotis dan membangun momentum emosi.',
+                example: '"Kita hadir bukan untuk mengeluh. Kita hadir bukan untuk saling menyalahkan. Kita hadir hari ini untuk mencari solusi!"'
+            },
+            {
+                name: '2. Rule of Three (Trikolon)',
+                tag: 'Struktur Memori',
+                desc: 'Menyusun gagasan, kata sifat, atau contoh dalam kelompok tiga unsur. Pola tiga adalah pola terkecil yang menciptakan irama lengkap dan memuaskan otak.',
+                example: '"Pemimpin sejati diukur dari tiga hal: ketajaman visinya, ketulusan empatinya, dan keberanian tindakannya."'
+            },
+            {
+                name: '3. Pertanyaan Retoris',
+                tag: 'Keterlibatan Kognitif',
+                desc: 'Pertanyaan yang tidak membutuhkan jawaban lisan dari audiens, melainkan memaksa otak pendengar mencari jawabannya sendiri di dalam hati.',
+                example: '"Jika bukan kita yang menjaga integritas ruang akademik ini, lalu kepada siapa lagi masa depan bangsa akan dititipkan?"'
+            },
+            {
+                name: '4. Metafora & Analogi',
+                tag: 'Visualisasi Konsep',
+                desc: 'Menjelaskan konsep abstrak atau rumit dengan membandingkannya pada benda atau peristiwa konkret yang akrab dengan kehidupan audiens.',
+                example: '"Kecerdasan buatan ibarat mesin jet bertenaga super; tanpa kompas etika manusia, kecepatan tinggi hanya akan mempercepat tabrakan."'
+            },
+            {
+                name: '5. Antitesis (Kontras Tajam)',
+                tag: 'Kejelasan Sikap',
+                desc: 'Menjajarkan dua gagasan atau kata yang berlawanan secara seimbang dalam satu kalimat untuk mempertajam makna dan pilihan moral.',
+                example: '"Jangan tanyakan apa yang negara berikan kepadamu, tetapi tanyakan apa yang dapat kamu berikan kepada negaramu."'
+            },
+            {
+                name: '6. Klimaks (Gradasi Meningkat)',
+                tag: 'Puncak Dramatis',
+                desc: 'Menyusun urutan gagasan dari tingkat yang paling sederhana menuju tingkat yang paling besar, mendesak, dan monumental.',
+                example: '"Satu kebiasaan kecil mengubah satu hari, satu hari mengubah satu tahun, dan satu tahun akan mengubah seluruh arah hidup Anda."'
+            }
+        ];
+
+        const rhetoricTransforms = [
+            {
+                plain: 'Kita harus rajin belajar dan berlatih agar bisa sukses di masa depan.',
+                rhetoric: 'Keringat latihan kita hari ini adalah harga yang kita bayar untuk meraih kemenangan di panggung masa depan.',
+                technique: 'Metafora & Antitesis (Hari ini vs. Masa depan)',
+                transformed: false
+            },
+            {
+                plain: 'Banyak mahasiswa sekarang terlalu sering bermain media sosial sehingga lupa waktu belajar.',
+                rhetoric: 'Berapa banyak jam emas masa muda kita yang rela kita tukarkan hanya demi menggulir layar tanpa tujuan?',
+                technique: 'Pertanyaan Retoris & Metafora ("jam emas")',
+                transformed: false
+            },
+            {
+                plain: 'Untuk membangun organisasi yang maju, kita perlu kerja sama, kejujuran, dan disiplin.',
+                rhetoric: 'Organisasi ini tidak akan berdiri kokoh tanpa tiga pilar utama: integritas yang tak tergoyahkan, kolaborasi yang tanpa sekat, dan disiplin yang tanpa kompromi.',
+                technique: 'Rule of Three (Trikolon) & Anafora ("yang tanpa...")',
+                transformed: false
+            },
+            {
+                plain: 'Kegagalan itu hal yang biasa dalam hidup dan bisa membuat kita lebih kuat.',
+                rhetoric: 'Kegagalan bukanlah titik akhir dari perjalanan Anda; kegagalan adalah tanda koma yang memberi jeda untuk menyusun kalimat kemenangan yang lebih indah.',
+                technique: 'Antitesis & Analogi Tanda Baca (Titik vs. Koma)',
+                transformed: false
+            },
+            {
+                plain: 'Mari kita jaga lingkungan kampus dari sampah plastik mulai sekarang.',
+                rhetoric: 'Mulai dari satu botol yang kita kurangi, satu langkah kesadaran yang kita tanam, hingga satu kampus hijau yang kita wariskan!',
+                technique: 'Klimaks (Gradasi: satu botol → satu langkah → satu kampus)',
+                transformed: false
+            }
+        ];
+
+        function renderRhetoricSection() {
+            const grid = document.getElementById('rhetoric-cards-grid');
+            grid.innerHTML = rhetoricDevices.map(d => `
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200 hover:border-amber-500/70 transition flex flex-col justify-between">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-navy-900 text-amber-400">${d.tag}</span>
+                        <h3 class="text-lg font-extrabold text-navy-900 mt-3">${d.name}</h3>
+                        <p class="text-sm text-slate-600 mt-2 leading-relaxed">${d.desc}</p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-200">
+                        <p class="text-xs font-bold text-amber-700 uppercase mb-1">Contoh Kalimat:</p>
+                        <p class="text-sm font-serif italic text-slate-800">${d.example}</p>
+                    </div>
+                </div>
+            `).join('');
+
+            renderTransformers();
+        }
+
+        function renderTransformers() {
+            const list = document.getElementById('rhetoric-transformer-list');
+            list.innerHTML = rhetoricTransforms.map((item, idx) => `
+                <div class="bg-slate-800/90 rounded-xl p-5 border ${item.transformed ? 'border-amber-500' : 'border-slate-700'} transition">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div class="space-y-2 flex-grow">
+                            <div class="flex items-center gap-2">
+                                <span class="text-xs font-extrabold uppercase px-2.5 py-0.5 rounded ${item.transformed ? 'bg-amber-600 text-white' : 'bg-slate-700 text-slate-300'}">
+                                    ${item.transformed ? '✦ Versi Retoris Kuat' : 'Kalimat Biasa / Datar'}
+                                </span>
+                                ${item.transformed ? `<span class="text-xs font-semibold text-amber-400">Teknik: ${item.technique}</span>` : ''}
+                            </div>
+                            <p class="text-base sm:text-lg ${item.transformed ? 'font-serif italic text-amber-100 font-semibold' : 'text-slate-300'} leading-relaxed">
+                                "${item.transformed ? item.rhetoric : item.plain}"
+                            </p>
+                        </div>
+
+                        <button onclick="toggleSingleTransform(${idx})" class="px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold shrink-0 transition ${item.transformed ? 'bg-slate-700 hover:bg-slate-600 text-slate-200' : 'bg-amber-600 hover:bg-amber-500 text-white shadow'}">
+                            ${item.transformed ? 'Kembalikan ke Biasa' : 'Ubah Jadi Retoris ✦'}
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleSingleTransform(idx) {
+            rhetoricTransforms[idx].transformed = !rhetoricTransforms[idx].transformed;
+            renderTransformers();
+        }
+
+        function toggleAllRhetoricTransforms() {
+            const anyUntransformed = rhetoricTransforms.some(i => !i.transformed);
+            rhetoricTransforms.forEach(i => i.transformed = anyUntransformed);
+            renderTransformers();
+        }
+
+        // ---------------------------------------------------------------------
+        // 4. DATA & LOGIKA TAB 4: BEDAH CONTOH PIDATO (X-RAY NASKAH)
+        // ---------------------------------------------------------------------
+        const speechSamples = [
+            {
+                title: 'Membangun Etika dan Nalar Kritis di Era Kecerdasan Buatan',
+                genre: 'Pidato Formal Persuasif',
+                duration: '± 3 Menit (Tempo 120 kpm)',
+                tone: 'Berwibawa, Akademis, Tegas',
+                paragraphs: [
+                    'Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera bagi kita semua. Yang terhormat Bapak Rektor, jajaran Dekan, para Guru Besar, serta rekan-rekan mahasiswa yang saya banggakan.',
+                    '<span class="hl-hook" onclick="showAnnotation(\'Hook Pertanyaan Retoris Formal\', \'Pembicara langsung mengajak hadirin membayangkan masa depan akademik untuk memancing kesadaran kritis sejak paragraf kedua.\')">Hadirin yang terhormat, pernahkah kita membayangkan sebuah ruang kuliah di mana seluruh tugas dikerjakan oleh mesin, seluruh jawaban disusun oleh algoritma, sementara nalar manusia perlahan tertidur lelap?</span> <span class="hl-vocal" onclick="showAnnotation(\'Tanda Jeda Dramatis (2 Detik)\', \'Berhenti berbicara selama 2 detik penuh setelah pertanyaan retoris agar kalimat tersebut meresap ke pikiran audiens.\')"><span class="vocal-tag">[JEDA 2 DETIK]</span></span> Hari ini, kecerdasan buatan atau Artificial Intelligence bukan lagi fiksi ilmiah; ia telah duduk di meja belajar kita.',
+                    '<span class="hl-rhetoric" onclick="showAnnotation(\'Metafora & Antitesis\', \'Membandingkan AI sebagai kendaraan cepat dan etika sebagai kompas moral untuk mempertajam urgensi argumen.\')">Kecerdasan buatan ibarat kendaraan super cepat; tanpa kompas etika dan nalar kritis manusia, kecepatan tinggi hanya akan mempercepat kita menuju jurang disinformasi.</span> Teknologi diciptakan untuk memperluas kapasitas berpikir manusia, bukan untuk menggantikan nurani manusia.',
+                    'Oleh karena itu, ada <span class="hl-rhetoric" onclick="showAnnotation(\'Rule of Three (Trikolon)\', \'Mengelompokkan solusi ke dalam 3 pilar berima agar mudah diingat oleh audiens.\')">tiga benteng utama yang wajib kita tegakkan di kampus ini: ketajaman verifikasi fakta, kejujuran integritas akademik, serta keberanian melahirkan gagasan orisinal.</span> <span class="hl-vocal" onclick="showAnnotation(\'Penekanan Intonasi Rendah & Tegas\', \'Turunkan nada suara pada setiap akhir poin untuk memberi kesan otoritatif dan meyakinkan.\')"><span class="vocal-tag">[INTONASI TEGAS]</span></span>',
+                    '<span class="hl-clincher" onclick="showAnnotation(\'Clincher Antitesis & Call to Action\', \'Menutup pidato dengan kontras tajam antara menjadi budak algoritma atau tuan atas teknologi.\')">Hadirin sekalian, masa depan tidak akan dimenangkan oleh mereka yang sekadar mahir menekan tombol perintah pada mesin, melainkan oleh mereka yang tetap menjaga nyala akal budi dan nuraninya. Mari jadilah tuan atas teknologi, bukan budak dari algoritma!</span> Wassalamualaikum warahmatullahi wabarakatuh.'
+                ],
+                plainText: `Assalamualaikum warahmatullahi wabarakatuh. Salam sejahtera bagi kita semua. Yang terhormat Bapak Rektor, jajaran Dekan, para Guru Besar, serta rekan-rekan mahasiswa yang saya banggakan.\n\nHadirin yang terhormat, pernahkah kita membayangkan sebuah ruang kuliah di mana seluruh tugas dikerjakan oleh mesin, seluruh jawaban disusun oleh algoritma, sementara nalar manusia perlahan tertidur lelap? [JEDA 2 DETIK] Hari ini, kecerdasan buatan atau Artificial Intelligence bukan lagi fiksi ilmiah; ia telah duduk di meja belajar kita.\n\nKecerdasan buatan ibarat kendaraan super cepat; tanpa kompas etika dan nalar kritis manusia, kecepatan tinggi hanya akan mempercepat kita menuju jurang disinformasi. Teknologi diciptakan untuk memperluas kapasitas berpikir manusia, bukan untuk menggantikan nurani manusia.\n\nOleh karena itu, ada tiga benteng utama yang wajib kita tegakkan di kampus ini: ketajaman verifikasi fakta, kejujuran integritas akademik, serta keberanian melahirkan gagasan orisinal.\n\nHadirin sekalian, masa depan tidak akan dimenangkan oleh mereka yang sekadar mahir menekan tombol perintah pada mesin, melainkan oleh mereka yang tetap menjaga nyala akal budi dan nuraninya. Mari jadilah tuan atas teknologi, bukan budak dari algoritma! Wassalamualaikum warahmatullahi wabarakatuh.`
+            },
+            {
+                title: 'Mengapa Kita Perlu Berdamai dengan Kegagalan Pertama',
+                genre: 'Pidato Kasual Inspiratif (Gaya TED)',
+                duration: '± 2.5 Menit (Tempo 140 kpm)',
+                tone: 'Hangat, Conversational, Empatik',
+                paragraphs: [
+                    '<span class="hl-hook" onclick="showAnnotation(\'Hook Storytelling Personal\', \'Membuka pidato tanpa sapaan kaku, langsung masuk ke momen kerentanan pribadi agar audiens merasa terhubung secara emosional.\')">Tiga tahun lalu, saya menyimpan sebuah amplop cokelat di laci paling bawah meja kamar saya. Isinya? Surat penolakan beasiswa yang ketujuh kalinya.</span> <span class="hl-vocal" onclick="showAnnotation(\'Jeda & Perubahan Nada Suara\', \'Turunkan volume suara sedikit (soft tone) untuk membangun suasana intim sebelum menyapa audiens.\')"><span class="vocal-tag">[NADA INTIM • JEDA]</span></span> Selamat pagi teman-teman semua!',
+                    'Kita hidup di era yang terobsesi pada garis finis. Setiap hari, layar media sosial kita dipenuhi piala, wisuda cumlaude, dan pencapaian gemilang orang lain. Akibatnya, ketika kita tersandung di langkah pertama, kita langsung menghukum diri sendiri dengan label: "Saya tidak berbakat."',
+                    '<span class="hl-rhetoric" onclick="showAnnotation(\'Analogi Tanda Baca & Antitesis\', \'Mengubah persepsi negatif tentang kegagalan menggunakan perbandingan tanda titik dan tanda koma.\')">Padahal, kegagalan pertama bukanlah tanda titik yang mengakhiri cerita hidup Anda; ia hanyalah tanda koma yang memberi kita ruang menarik napas untuk menyusun kalimat perjuangan yang lebih indah.</span>',
+                    '<span class="hl-rhetoric" onclick="showAnnotation(\'Anafora (Repetisi Awal)\', \'Mengulang kata "Dari kegagalan..." tiga kali untuk membangun ritme emosional menuju puncak pesan.\')">Dari kegagalan pertama, kita belajar meruntuhkan ego. Dari kegagalan pertama, kita menemukan strategi yang lebih matang. Dan dari kegagalan pertama, kita melatih otot ketangguhan yang tidak pernah diajarkan di ruang kelas mana pun.</span> <span class="hl-vocal" onclick="showAnnotation(\'Crescendo (Energi Meningkat)\', \'Naikkan volume dan kecepatan bicara secara bertahap pada kalimat ketiga.\')"><span class="vocal-tag">[ENERGI NAIK]</span></span>',
+                    '<span class="hl-clincher" onclick="showAnnotation(\'Bookend Clincher\', \'Mengikat kembali cerita pembuka tentang surat penolakan untuk memberikan penutup yang memuaskan dan menggerakkan.\')">Hari ini, amplop cokelat itu masih saya simpan—bukan sebagai monumen kesedihan, melainkan pengingat bahwa setiap ahli pernah menjadi pemula yang gemetar. Jadi teman-teman, jangan takut gagal di percobaan pertama; takutlah jika Anda tidak pernah berani memulai sama sekali!</span>'
+                ],
+                plainText: `Tiga tahun lalu, saya menyimpan sebuah amplop cokelat di laci paling bawah meja kamar saya. Isinya? Surat penolakan beasiswa yang ketujuh kalinya. [JEDA] Selamat pagi teman-teman semua!\n\nKita hidup di era yang terobsesi pada garis finis. Setiap hari, layar media sosial kita dipenuhi piala, wisuda cumlaude, dan pencapaian gemilang orang lain. Akibatnya, ketika kita tersandung di langkah pertama, kita langsung menghukum diri sendiri dengan label: "Saya tidak berbakat."\n\nPadahal, kegagalan pertama bukanlah tanda titik yang mengakhiri cerita hidup Anda; ia hanyalah tanda koma yang memberi kita ruang menarik napas untuk menyusun kalimat perjuangan yang lebih indah.\n\nDari kegagalan pertama, kita belajar meruntuhkan ego. Dari kegagalan pertama, kita menemukan strategi yang lebih matang. Dan dari kegagalan pertama, kita melatih otot ketangguhan yang tidak pernah diajarkan di ruang kelas mana pun.\n\nHari ini, amplop cokelat itu masih saya simpan—bukan sebagai monumen kesedihan, melainkan pengingat bahwa setiap ahli pernah menjadi pemula yang gemetar. Jadi teman-teman, jangan takut gagal di percobaan pertama; takutlah jika Anda tidak pernah berani memulai sama sekali!`
+            },
+            {
+                title: 'Pembukaan Kegiatan Pengabdian & Kolaborasi Pemuda',
+                genre: 'Pidato Sambutan Semi-Formal',
+                duration: '± 2 Menit (Tempo 130 kpm)',
+                tone: 'Antusias, Ramah, Optimis',
+                paragraphs: [
+                    'Selamat pagi dan salam kolaborasi untuk kita semua. Yang saya hormati Kepala Desa Sukamaju, Bapak Ketua Karang Taruna, rekan-rekan panitia, serta seluruh warga yang hadir dengan penuh semangat pagi ini.',
+                    '<span class="hl-hook" onclick="showAnnotation(\'Hook Apresiasi & Observasi Lokal\', \'Menghubungkan suasana acara langsung dengan realitas energi pemuda yang hadir di lokasi.\')">Melihat antusiasme puluhan anak muda yang rela bangun pagi di hari Minggu untuk turun langsung ke masyarakat, saya yakin masa depan desa ini berada di tangan yang tepat.</span> <span class="hl-vocal" onclick="showAnnotation(\'Senyum Vokal & Jeda Apresiasi\', \'Ucapkan dengan senyum (smiling voice) dan beri jeda jika audiens bertepuk tangan.\')"><span class="vocal-tag">[SMILING VOICE]</span></span>',
+                    'Kegiatan pengabdian masyarakat yang kita buka hari ini bukan sekadar agenda seremonial pengisi kalender organisasi. <span class="hl-rhetoric" onclick="showAnnotation(\'Pertanyaan Retoris & Metafora\', \'Menegaskan makna pengabdian sebagai jembatan ilmu dan empati.\')">Bukankah ilmu pengetahuan baru menemukan makna sejatinya ketika ia turun dari menara gading dan menyentuh kehidupan warga secara nyata?</span>',
+                    'Selama tiga hari ke depan, kita akan berkolaborasi dalam <span class="hl-rhetoric" onclick="showAnnotation(\'Rule of Three Program\', \'Merangkum rangkaian acara dalam tiga fokus aksi yang jelas.\')">tiga aksi nyata: pelatihan pemasaran digital bagi UMKM warga, edukasi literasi baca anak-anak, serta penghijauan taman baca desa.</span>',
+                    '<span class="hl-clincher" onclick="showAnnotation(\'Clincher Ajakan Gotong Royong\', \'Penutup sambutan yang membakar semangat kolaborasi sebelum peresmian acara.\')">Mari kita tinggalkan sekat-sekat perbedaan dan satukan langkah. Karena karya kecil yang dikerjakan bersama-sama jauh lebih berdampak daripada rencana besar yang hanya disimpan di atas kertas. Dengan mengucap Bismillahirrahmanirrahim, kegiatan Pengabdian Pemuda resmi kita buka!</span>'
+                ],
+                plainText: `Selamat pagi dan salam kolaborasi untuk kita semua. Yang saya hormati Kepala Desa Sukamaju, Bapak Ketua Karang Taruna, rekan-rekan panitia, serta seluruh warga yang hadir dengan penuh semangat pagi ini.\n\nMelihat antusiasme puluhan anak muda yang rela bangun pagi di hari Minggu untuk turun langsung ke masyarakat, saya yakin masa depan desa ini berada di tangan yang tepat.\n\nKegiatan pengabdian masyarakat yang kita buka hari ini bukan sekadar agenda seremonial pengisi kalender organisasi. Bukankah ilmu pengetahuan baru menemukan makna sejatinya ketika ia turun dari menara gading dan menyentuh kehidupan warga secara nyata?\n\nSelama tiga hari ke depan, kita akan berkolaborasi dalam tiga aksi nyata: pelatihan pemasaran digital bagi UMKM warga, edukasi literasi baca anak-anak, serta penghijauan taman baca desa.\n\nMari kita tinggalkan sekat-sekat perbedaan dan satukan langkah. Karena karya kecil yang dikerjakan bersama-sama jauh lebih berdampak daripada rencana besar yang hanya disimpan di atas kertas. Dengan mengucap Bismillahirrahmanirrahim, kegiatan Pengabdian Pemuda resmi kita buka!`
+            }
+        ];
+
+        let currentSpeechIdx = 0;
+        const activeHighlights = {
+            hook: true,
+            rhetoric: true,
+            vocal: true,
+            clincher: true
+        };
+
+        function selectSpeech(idx) {
+            currentSpeechIdx = idx;
+            [0, 1, 2].forEach(i => {
+                const btn = document.getElementById(`speech-btn-${i}`);
+                if (i === idx) {
+                    btn.className = 'speech-selector text-left p-4 rounded-xl border-2 border-amber-600 bg-amber-50/60 transition';
+                } else {
+                    btn.className = 'speech-selector text-left p-4 rounded-xl border-2 border-slate-200 bg-white hover:border-slate-300 transition';
+                }
+            });
+            renderSpeechScript();
+        }
+
+        function renderSpeechScript() {
+            const speech = speechSamples[currentSpeechIdx];
+            const container = document.getElementById('speech-script-container');
+            
+            container.innerHTML = `
+                <div class="border-b border-slate-200 pb-4 mb-6 font-sans">
+                    <span class="text-xs font-extrabold uppercase tracking-wider px-2.5 py-1 rounded bg-navy-900 text-amber-400">${speech.genre}</span>
+                    <h3 class="text-xl sm:text-2xl font-extrabold text-navy-900 mt-2">${speech.title}</h3>
+                </div>
+                ${speech.paragraphs.map(p => `<p class="indent-0 sm:indent-6">${p}</p>`).join('')}
+            `;
+
+            document.getElementById('speech-meta-notes').innerHTML = `
+                <div class="flex justify-between py-2 border-b border-slate-800">
+                    <span class="text-slate-400">Estimasi Durasi:</span>
+                    <span class="font-bold text-white">${speech.duration}</span>
+                </div>
+                <div class="flex justify-between py-2 border-b border-slate-800">
+                    <span class="text-slate-400">Karakter Vokal:</span>
+                    <span class="font-bold text-amber-400">${speech.tone}</span>
+                </div>
+            `;
+
+            applyHighlightClasses();
+        }
+
+        function toggleHighlight(type) {
+            activeHighlights[type] = !activeHighlights[type];
+            const btn = document.getElementById(`toggle-hl-${type}`);
+            
+            const colorMap = {
+                hook: 'bg-amber-100 text-amber-900 border-amber-400',
+                rhetoric: 'bg-blue-100 text-blue-900 border-blue-400',
+                vocal: 'bg-emerald-100 text-emerald-900 border-emerald-400',
+                clincher: 'bg-pink-100 text-pink-900 border-pink-400'
+            };
+
+            if (activeHighlights[type]) {
+                btn.className = `inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-bold border transition ${colorMap[type]}`;
+            } else {
+                btn.className = 'inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold bg-slate-100 text-slate-400 border border-slate-300 transition';
+            }
+
+            applyHighlightClasses();
+        }
+
+        function applyHighlightClasses() {
+            const container = document.getElementById('speech-script-container');
+            ['hook', 'rhetoric', 'vocal', 'clincher'].forEach(type => {
+                if (activeHighlights[type]) {
+                    container.classList.remove(`no-hl-${type}`);
+                } else {
+                    container.classList.add(`no-hl-${type}`);
+                }
+            });
+        }
+
+        function showAnnotation(title, desc) {
+            document.getElementById('annotation-title').textContent = title;
+            document.getElementById('annotation-desc').textContent = desc;
+            const box = document.getElementById('active-annotation-box');
+            box.classList.add('ring-2', 'ring-amber-400');
+            setTimeout(() => box.classList.remove('ring-2', 'ring-amber-400'), 500);
+        }
+
+        function sendScriptToTeleprompter() {
+            switchTab('tab-latihan');
+            loadSampleToTeleprompter(currentSpeechIdx);
+        }
+
+        // ---------------------------------------------------------------------
+        // 5. DATA & LOGIKA TAB 5: STUDIO LATIHAN BERPIDATO
+        // ---------------------------------------------------------------------
+        const impromptuTopics = {
+            pendidikan: [
+                'Apakah gelar sarjana masih menjadi jaminan utama kesuksesan karier di masa depan?',
+                'Haruskah penggunaan kecerdasan buatan (AI) diizinkan dalam ujian mahasiswa?',
+                'Mengapa kemampuan komunikasi interpersonal sering kali lebih menentukan daripada nilai IPK semata?',
+                'Pentingnya pendidikan literasi finansial sejak bangku sekolah menengah.'
+            ],
+            sosial: [
+                'Apakah media sosial lebih banyak mendekatkan yang jauh atau justru menjauhkan yang dekat?',
+                'Dampak budaya "FOMO" (Fear of Missing Out) terhadap kesehatan mental generasi muda.',
+                'Tanggung jawab etis pengguna internet dalam memutus rantai berita bohong (hoaks).',
+                'Bagaimana pemuda kota dapat berkontribusi nyata pada pemberdayaan desa?'
+            ],
+            kehidupan: [
+                'Mengapa seni berkata "tidak" sangat penting untuk menjaga kualitas hidup kita?',
+                'Satu kegagalan masa lalu yang justru menjadi titik balik terbaik dalam hidup.',
+                'Perbedaan mendasar antara sekadar "sibuk" dan benar-benar "produktif".',
+                'Mengapa mendengarkan secara aktif jauh lebih sulit daripada berbicara?'
+            ],
+            kreatif: [
+                'Jika Anda diberi waktu 1 menit untuk berbicara kepada seluruh penduduk bumi secara serentak, apa yang akan Anda katakan?',
+                'Seandainya rasa takut gagal dihapuskan dari otak manusia, apa yang akan terjadi pada peradaban?',
+                'Pelajaran kepemimpinan apa yang bisa kita petik dari sebatang pensil dan penghapus?',
+                'Jika Anda bisa menciptakan satu hari libur nasional baru, hari apakah itu dan mengapa?'
+            ]
+        };
+
+        function generateImpromptuTopic() {
+            const cat = document.getElementById('impromptu-category').value;
+            let pool = [];
+            let label = '';
+
+            if (cat === 'semua') {
+                const cats = Object.keys(impromptuTopics);
+                const randomCat = cats[Math.floor(Math.random() * cats.length)];
+                pool = impromptuTopics[randomCat];
+                const names = { pendidikan: 'Pendidikan & Kampus', sosial: 'Sosial & Teknologi', kehidupan: 'Kehidupan Sehari-hari', kreatif: 'Topik Kreatif / Unik' };
+                label = names[randomCat];
+            } else {
+                pool = impromptuTopics[cat];
+                const names = { pendidikan: 'Pendidikan & Kampus', sosial: 'Sosial & Teknologi', kehidupan: 'Kehidupan Sehari-hari', kreatif: 'Topik Kreatif / Unik' };
+                label = names[cat];
+            }
+
+            const topic = pool[Math.floor(Math.random() * pool.length)];
+            const box = document.getElementById('impromptu-topic-box');
+            box.classList.add('scale-[0.98]', 'opacity-50');
+            setTimeout(() => {
+                document.getElementById('impromptu-badge').textContent = label;
+                document.getElementById('impromptu-topic-text').textContent = `"${topic}"`;
+                box.classList.remove('scale-[0.98]', 'opacity-50');
+            }, 150);
+        }
+
+        // Timer Hitung Mundur Impromptu
+        let timerTotalSeconds = 30;
+        let timerRemainingSeconds = 30;
+        let timerInterval = null;
+
+        function setImpromptuTimer(seconds, label) {
+            pauseImpromptuTimer();
+            timerTotalSeconds = seconds;
+            timerRemainingSeconds = seconds;
+            document.getElementById('timer-mode-label').textContent = label;
+            updateTimerUI();
+
+            [30, 60, 120].forEach(s => {
+                const btn = document.getElementById(`timer-preset-${s}`);
+                if (s === seconds) {
+                    btn.className = 'timer-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-amber-600 text-white border border-amber-500 transition';
+                } else {
+                    btn.className = 'timer-preset px-2.5 py-2 rounded-lg text-xs font-bold bg-slate-800 text-slate-300 border border-slate-700 hover:bg-slate-700 transition';
+                }
+            });
+        }
+
+        function updateTimerUI() {
+            const mins = Math.floor(timerRemainingSeconds / 60);
+            const secs = timerRemainingSeconds % 60;
+            const display = document.getElementById('timer-display');
+            display.textContent = `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+
+            const pct = (timerRemainingSeconds / timerTotalSeconds) * 100;
+            const bar = document.getElementById('timer-progress-bar');
+            bar.style.width = `${pct}%`;
+
+            if (timerRemainingSeconds <= 10 && timerRemainingSeconds > 0) {
+                display.classList.add('text-amber-400');
+                bar.className = 'h-full bg-amber-500 transition-all duration-300';
+            } else if (timerRemainingSeconds === 0) {
+                display.classList.remove('text-amber-400');
+                display.classList.add('text-rose-500');
+                bar.className = 'h-full bg-rose-500 transition-all duration-300';
+            } else {
+                display.classList.remove('text-amber-400', 'text-rose-500');
+                bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+            }
+        }
+
+        function startImpromptuTimer() {
+            if (timerInterval) return;
+            if (timerRemainingSeconds === 0) {
+                timerRemainingSeconds = timerTotalSeconds;
+            }
+            timerInterval = setInterval(() => {
+                if (timerRemainingSeconds > 0) {
+                    timerRemainingSeconds--;
+                    updateTimerUI();
+                } else {
+                    pauseImpromptuTimer();
+                    document.getElementById('timer-mode-label').textContent = 'WAKTU HABIS!';
+                }
+            }, 1000);
+        }
+
+        function pauseImpromptuTimer() {
+            clearInterval(timerInterval);
+            timerInterval = null;
+        }
+
+        function resetImpromptuTimer() {
+            pauseImpromptuTimer();
+            timerRemainingSeconds = timerTotalSeconds;
+            updateTimerUI();
+        }
+
+        // Teleprompter Latihan Mandiri
+        let tpScrolling = false;
+        let tpScrollInterval = null;
+        let tpStopwatchInterval = null;
+        let tpSecondsElapsed = 0;
+        let tpFontSize = 28;
+        let tpEditMode = false;
+
+        function loadSampleToTeleprompter(idx) {
+            const text = speechSamples[idx].plainText;
+            document.getElementById('tp-editor').value = text;
+            renderTeleprompterText(text);
+            resetTeleprompter();
+        }
+
+        function renderTeleprompterText(rawText) {
+            const screen = document.getElementById('tp-screen');
+            const paragraphs = rawText.split('\n\n').filter(p => p.trim() !== '');
+            screen.innerHTML = paragraphs.map(p => `<p class="mb-8">${p}</p>`).join('');
+        }
+
+        function toggleTeleprompterEdit() {
+            tpEditMode = !tpEditMode;
+            const screen = document.getElementById('tp-screen');
+            const editor = document.getElementById('tp-editor');
+            const focusLine = document.getElementById('tp-focus-line');
+            const btn = document.getElementById('btn-tp-edit');
+
+            if (tpEditMode) {
+                if (tpScrolling) toggleTeleprompterScroll();
+                screen.classList.add('hidden');
+                focusLine.classList.add('hidden');
+                editor.classList.remove('hidden');
+                btn.textContent = 'Simpan & Selesai Edit';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-emerald-600 text-white transition';
+            } else {
+                renderTeleprompterText(editor.value);
+                editor.classList.add('hidden');
+                screen.classList.remove('hidden');
+                focusLine.classList.remove('hidden');
+                btn.textContent = 'Edit Teks';
+                btn.className = 'px-3 py-1.5 rounded-lg text-xs font-bold bg-amber-100 text-amber-900 border border-amber-300 hover:bg-amber-200 transition';
+            }
+        }
+
+        function toggleTeleprompterScroll() {
+            if (tpEditMode) toggleTeleprompterEdit();
+            tpScrolling = !tpScrolling;
+            const btnText = document.getElementById('tp-play-text');
+            const btnIcon = document.getElementById('tp-play-icon');
+            const screen = document.getElementById('tp-screen');
+
+            if (tpScrolling) {
+                btnText.textContent = 'Jeda Gulir';
+                btnIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+                
+                tpScrollInterval = setInterval(() => {
+                    const speed = parseFloat(document.getElementById('tp-speed').value);
+                    screen.scrollTop += speed;
+                    if (screen.scrollTop + screen.clientHeight >= screen.scrollHeight - 5) {
+                        toggleTeleprompterScroll();
+                    }
+                }, 30);
+
+                tpStopwatchInterval = setInterval(() => {
+                    tpSecondsElapsed++;
+                    const m = Math.floor(tpSecondsElapsed / 60);
+                    const s = tpSecondsElapsed % 60;
+                    document.getElementById('tp-stopwatch').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+                }, 1000);
+            } else {
+                btnText.textContent = 'Mulai Gulir';
+                btnIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+                clearInterval(tpScrollInterval);
+                clearInterval(tpStopwatchInterval);
+            }
+        }
+
+        function resetTeleprompter() {
+            if (tpScrolling) toggleTeleprompterScroll();
+            document.getElementById('tp-screen').scrollTop = 0;
+            tpSecondsElapsed = 0;
+            document.getElementById('tp-stopwatch').textContent = '00:00';
+        }
+
+        function changeTpFontSize(delta) {
+            tpFontSize = Math.min(48, Math.max(18, tpFontSize + delta));
+            document.getElementById('tp-screen').style.fontSize = `${tpFontSize}px`;
+            document.getElementById('tp-font-label').textContent = `${tpFontSize}px`;
+        }
+
+        // Rubrik & Kalkulator Evaluasi Diri / Peer Review
+        const rubricCriteria = [
+            { id: 'hook', name: '1. Kekuatan Hook & Pembukaan', desc: 'Mampu merebut perhatian audiens dalam 15 detik pertama tanpa bertele-tele.', score: 3 },
+            { id: 'struktur', name: '2. Struktur & Alur Gagasan (PREP)', desc: 'Pembagian pembukaan, isi (maks. 3 poin), dan penutup runtut serta mudah diikuti.', score: 3 },
+            { id: 'vokal', name: '3. Olah Vokal, Intonasi & Jeda', desc: 'Artikulasi jelas, tempo variatif, volume terdengar mantap, dan berani menggunakan jeda.', score: 3 },
+            { id: 'gestur', name: '4. Bahasa Tubuh & Kontak Mata', desc: 'Postur terbuka, gestur tangan mendukung pesan, serta kontak mata merata ke audiens.', score: 3 },
+            { id: 'diksi', name: '5. Pilihan Diksi, Retorika & Penutup', desc: 'Bahasa sesuai konteks (formal/kasual), kaya gaya bahasa, dan diakhiri clincher kuat.', score: 3 }
+        ];
+
+        function renderRubric() {
+            const list = document.getElementById('rubric-criteria-list');
+            list.innerHTML = rubricCriteria.map((c, idx) => `
+                <div class="bg-slate-50 p-4 sm:p-5 rounded-xl border border-slate-200 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div>
+                        <h4 class="font-extrabold text-navy-900 text-sm sm:text-base">${c.name}</h4>
+                        <p class="text-xs sm:text-sm text-slate-600 mt-0.5">${c.desc}</p>
+                    </div>
+                    <div class="flex items-center gap-1.5 shrink-0">
+                        ${[1, 2, 3, 4, 5].map(val => `
+                            <button onclick="setRubricScore(${idx}, ${val})" class="w-9 h-9 rounded-lg font-extrabold text-sm transition ${c.score === val ? 'bg-amber-600 text-white shadow scale-105' : 'bg-white text-slate-600 border border-slate-300 hover:border-amber-500'}">
+                                ${val}
+                            </button>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+
+            calculateRubricResult();
+        }
+
+        function setRubricScore(idx, val) {
+            rubricCriteria[idx].score = val;
+            renderRubric();
+        }
+
+        function resetRubric() {
+            rubricCriteria.forEach(c => c.score = 3);
+            renderRubric();
+        }
+
+        function calculateRubricResult() {
+            const total = rubricCriteria.reduce((acc, c) => acc + c.score, 0);
+            const pct = Math.round((total / 25) * 100);
+
+            document.getElementById('rubric-total-score').textContent = total;
+            document.getElementById('rubric-percentage').textContent = `${pct}%`;
+
+            let levelTitle = '';
+            let levelDesc = '';
+
+            if (total <= 10) {
+                levelTitle = 'Orator Pemula (Novice Speaker)';
+                levelDesc = 'Masih terlihat gugup dan bergantung pada catatan. Fokus utama saat ini adalah melatih keberanian berdiri tenang dan menyusun 1 poin inti yang jelas.';
+            } else if (total <= 17) {
+                levelTitle = 'Orator Berkembang (Competent Speaker)';
+                levelDesc = 'Struktur pesan sudah tersampaikan dengan cukup baik, namun masih membutuhkan penguatan pada dinamika vokal, jeda, dan daya ikat pembukaan/penutup.';
+            } else if (total <= 22) {
+                levelTitle = 'Orator Terampil (Proficient Orator)';
+                levelDesc = 'Penyampaian sangat meyakinkan, terstruktur, dan mampu menjalin koneksi emosional dengan audiens. Tinggal menyempurnakan perangkat retorika tingkat lanjut.';
+            } else {
+                levelTitle = 'Master Orator (Inspirational Speaker)';
+                levelDesc = 'Performa panggung luar biasa! Perpaduan sempurna antara ketajaman argumen, penguasaan vokal, gestur karismatik, dan kalimat pamungkas yang menggugah.';
+            }
+
+            document.getElementById('rubric-level-title').textContent = levelTitle;
+            document.getElementById('rubric-level-desc').textContent = levelDesc;
+
+            // Cari kriteria dengan skor terendah untuk rekomendasi spesifik
+            const minScore = Math.min(...rubricCriteria.map(c => c.score));
+            const weakest = rubricCriteria.filter(c => c.score === minScore).map(c => c.name.replace(/^\d+\.\s/, ''));
+            
+            document.getElementById('rubric-recommendation').innerHTML = minScore === 5 
+                ? 'Semua indikator telah mencapai skor maksimal! Pertahankan konsistensi latihan dan tantang diri Anda pada topik impromptu yang lebih kompleks.'
+                : `Prioritaskan latihan pada aspek: <strong class="text-amber-400">${weakest.join(', ')}</strong> (skor terendah: ${minScore}/5) pada sesi simulasi berikutnya.`;
+        }
+
+        // ---------------------------------------------------------------------
+        // 6. NAVIGASI TAB & MODE PROYEKTOR GLOBAL
+        // ---------------------------------------------------------------------
+        function switchTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(tabId).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-tab').forEach(btn => {
+                btn.className = 'nav-tab flex items-center gap-2 px-4 py-3 text-sm font-semibold border-b-4 border-transparent text-slate-300 hover:text-white whitespace-nowrap transition';
+            });
+            const activeBtn = document.getElementById(`nav-${tabId}`);
+            activeBtn.className = 'nav-tab active-tab flex items-center gap-2 px-4 py-3 text-sm font-bold border-b-4 border-amber-500 text-amber-400 whitespace-nowrap transition';
+
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        let isProjectorLarge = false;
+        function toggleProjectorMode() {
+            isProjectorLarge = !isProjectorLarge;
+            const htmlEl = document.documentElement;
+            const label = document.getElementById('projector-label');
+            if (isProjectorLarge) {
+                htmlEl.style.fontSize = '18.5px';
+                label.textContent = 'Teks Proyektor: Besar (Kelas)';
+            } else {
+                htmlEl.style.fontSize = '16px';
+                label.textContent = 'Teks Proyektor: Normal';
+            }
+        }
+
+        // ---------------------------------------------------------------------
+        // INISIALISASI SAAT HALAMAN DIMUAT
+        // ---------------------------------------------------------------------
+        window.addEventListener('DOMContentLoaded', () => {
+            renderJenisSection();
+            renderQuiz();
+            renderComparisonGrid();
+            selectAct('pembukaan');
+            renderRhetoricSection();
+            renderSpeechScript();
+            loadSampleToTeleprompter(0);
+            renderRubric();
+        });
+    </script>
+</body>
+</html>
+```
